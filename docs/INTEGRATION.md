@@ -231,14 +231,16 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
 
 `target` 不是统一命名空间，需按 `field` 解释：
 
-- `relation` / `outing_step` → **名称**，共 210 个不同取值，**三种形态**：
-  1. **汉字写法** 114 个（国服详情页的简中名为主，也含 `都留岐涼花`、`秋川理事長`
-     这类纯汉字日文名），其中 **87 个**能被 `name_entry` 精确命中（`name` 或
-     `name_short`，见 8.2）。剩下 27 个命中不了，分三类：简日/繁简异写
+- `relation` / `outing_step` → **名称**，共 278 个不同取值，**三种形态**：
+  1. **汉字写法** 178 个（国服详情页的简中名为主，也含 `都留岐涼花`、`秋川理事長`
+     这类纯汉字日文名），其中 **118 个**能被 `name_entry` 精确命中（`name` 或
+     `name_short`，见 8.2）。剩下 60 个命中不了，分四类：简日/繁简异写
      （`东海帝皇` vs 库内 `东海帝王`、`黃金城市` vs `黄金城市`、`美蒲波旁` vs
      `美浦波旁`）；上游的描述性写法（`剧本对应 NPC（上游未给出具体人名）`
-     2496 条 delta、`理事长`、`大树快车的友情`）；以及**必须运行时求值**的动态表达式
-     （`当前羁绊最低的支援卡`、`理事长外最低的支援卡`、`随机两张编成中支援卡`）。
+     2496 条 delta、`理事长`、`大树快车的友情`）；**必须运行时求值**的动态表达式
+     （`当前羁绊最低的支援卡`、`理事长外最低的支援卡`、`随机两张编成中支援卡`）；
+     以及 5 个上游脏数据（`>鹤丸冈志`、`智力+10。气槽`、`羁`、`直線巧者』技能`、
+     `积极对策』的技能hint+1剧本NPC`），**按脏数据处理，不要入映射表**。
   2. **英文名** 91 个（国际服源，如 `Special Week`、`Admire Vega`）——
      `state_delta.target` 保留上游原文，**未做名称替换**，因此对 `name_entry`
      做精确匹配是 **0 命中**。其中 **79 个**可经
@@ -256,22 +258,24 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
        `Light Hello`，以及队伍卡 `Team Sirius`、`Heirs to the Throne`。
        注意 `Team Sirius` 与角色 `シリウスシンボリ` **无关**，勿按子串匹配。
 
-  3. **含假名的日文名** 5 个（日服源，如 `駿川たづな`、`カジノドライヴ`、
-     `スピードシンボリ`），4 个可精确命中；剩下 1 个是上游把说明文字混进了 target
-     （`勢い任せ』的技能hint等级+1br]剧本NPC`），**按脏数据处理，不要入映射表**。
+  3. **含假名的日文名** 9 个（日服源 4 个 + 国服详情页 5 个，如 `駿川たづな`、
+     `カジノドライヴ`、`スピードシンボリ`），6 个可精确命中；剩下 3 个中
+     `伝説の体現者` 是上游的描述性写法，`ツ鹤丸刚志`（片假名与简中混写）与
+     `勢い任せ』的技能hint等级+1br]剧本NPC`（说明文字混进 target）是脏数据，
+     **按脏数据处理，不要入映射表**。
 
   **切勿用 `event.owner_id` 顶替 target 的 ID**：`owner_id` 指的是**事件归属者**，
   与 target 常常不是同一实体。支援卡事件（`category='support_card'` /
-  `support_card_chain`）的 1555 条 relation/outing_step delta 里，1288 条 target 与
+  `support_card_chain`）的 3011 条 relation/outing_step delta 里，1345 条 target 与
   `owner_name` 同名，但其中 **1017 条 `owner_id` 为 NULL**——国际服那 1029 条的
   `owner_id` **全为 NULL**（见 `SOURCES.md` §3.3 与 P1 缺口「支援卡事件缺 `card_id`」）；
-  国服详情页那 526 条虽有 `owner_id`（386 条 `owner_type='support_chara'`、
-  140 条 `support_card`），但那是**事件归属者**，与 target 指的支援卡未必是同一张。
+  国服详情页那 1982 条虽有 `owner_id`（615 条 `owner_type='support_chara'`、
+  1367 条 `support_card`），但那是**事件归属者**，与 target 指的支援卡未必是同一张。
   3578 条角色事件的 target **从不等于** `owner_name`（只有 13 个不同取值，最高频是
   `剧本对应 NPC（上游未给出具体人名）` 2496 条；其中国际服那 982 条只有
   `Etsuko Otonashi` / `Yayoi Akikawa` / `Tazuna Hayakawa` 3 个），此时 `owner_id`
-  是主角的 `chara_id`，套用即得到**错误 ID**；9 条剧本/通用事件
-  （`scenario_fixed` 6 + `random_common` 3）的 `owner_id` 同样为 NULL。
+  是主角的 `chara_id`，套用即得到**错误 ID**；11 条剧本/通用事件
+  （`scenario_fixed` 6 + `random_common` 5）的 `owner_id` 同样为 NULL。
   要 ID 请只对 target 本身做上述反查，查不到就按名称处理。
 - `scenario_resource` → umasim 侧字段名。LArc：`larc.supporterPt` / `larc.strongHeart` /
   `larc.overseasExpedition` / `larc.mentalStrength` / `larc.hopeOfLArc` / `larc.frenchSkill` /
@@ -297,10 +301,10 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
   （`与本次比赛相关的技能` 1512 条 delta、`赛场/场地状况相关技能` 577 条、
   `赛马娘固有技能` 353 条、`负面技能` 116 条）或库内未收录的技能名。
   简中技能名已覆盖 1229/2194，可用 `name('skill', skill_id)` 反查（见 8.3）。
-- `status_effect` → 育成状态名，106 个不同取值，**三语并存**：`Practice Poor`（国际服）/
+- `status_effect` → 育成状态名，118 个不同取值，**三语并存**：`Practice Poor`（国际服）/
   `練習ベタ`（日服）/ `不擅长练习`（国服）是同一个状态，`op` 恒为 `set`。
   ⚠️ 它与 `status_effect` 表（49 条）**不是同一命名空间**：后者存的是支援卡效果 /
-  技能效果 / 剧本 buff 名（`友情ボーナス`、`やる気効果アップ`），实测与这 106 个
+  技能效果 / 剧本 buff 名（`友情ボーナス`、`やる気効果アップ`），实测与这 118 个
   target **0 命中**，不要拿它做 join；要落到 UmaAi 的布尔位需自建映射表（见 6）。
 - `random_status` → **随机项数**（`1`~`5`，具体是哪几项属性由运行时决定；
   另有 85 条 `target IS NULL`，表示上游没写项数）。
@@ -418,8 +422,10 @@ cl.id_mappings("uma_variant", jp_id=1060)   # 列表形式，可按 entity_type 
 ### 8.2 反查：`relation.target` 名称 → `card_id`
 
 `state_delta.target` 里的羁绊对象是名称，适配器需要反查。用 `name_entry` 精确匹配即可
-（当前 210 个不同取值命中 **91** 个，且这 91 个都能命中 `support_card`；命中的全是
-汉字写法，**英文名 0 命中**，必须先按 `uaa.slug()` 归一化，见 5.5）：
+（当前 278 个不同取值命中 **124** 个：**112 个**命中 `support_card`，另 **12 个**
+命中的是 `uma_variant`（角色名，如 `创升`、`スマートファルコン`），取 `card_id` 前
+必须校验 `entity_type`；命中的只有汉字与假名写法，**英文名 0 命中**，必须先按
+`uaa.slug()` 归一化，见 5.5）：
 
 ```python
 row = cl._one("SELECT entity_type, entity_id FROM name_entry "
