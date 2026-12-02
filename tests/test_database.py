@@ -395,12 +395,13 @@ class ConflictAndGapTest(DatabaseTestCase):
         self.assertIn("P0", priorities)
 
     def test_known_p0_gaps_are_declared(self):
-        # 角色/支援卡事件的注册表与选项奖励已分别由国服 Wiki 与国际服数据接入，
-        # 剩余 P0 缺口是「国服事件缺逐选项数值」与「跨服事件无法对齐」
+        # 角色/支援卡事件的注册表、选项与奖励已分别由国服 Wiki 与国际服数据接入，
+        # 剩余 P0 缺口是「跨服事件无法对齐」：国际服上游不含任何游戏内 story_id
         areas = {r[0] for r in self.conn.execute(
             "SELECT area FROM data_gap WHERE priority = 'P0'")}
-        for expected in ("国服事件选项与奖励", "跨服事件对齐"):
-            self.assertIn(expected, areas)
+        self.assertIn("跨服事件对齐", areas)
+        self.assertNotIn("国服事件选项与奖励", areas,
+                         "国服逐选项效果已由事件详情页接入，该缺口应已消除")
 
 
 class NameCoverageTest(DatabaseTestCase):

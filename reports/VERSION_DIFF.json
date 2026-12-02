@@ -12,8 +12,8 @@
       "license_notes": "BWIKI 未通过 API 暴露 rightsinfo（siteinfo.rightsinfo 返回空）。本库只提取其中的游戏数据事实（ID、名称、归属关系），逐页记录 revid 与抓取时间以便溯源；不复制 Wiki 的说明性正文，也不对外二次分发页面内容。",
       "server": "cn",
       "data_version": "revid-159574@2026-11-30",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": null, \"backend\": \"online-refresh\", \"include_patterns\": [\"modules/event_db.lua\", \"modules/event_db2.lua\", \"modules/event_text_zh_hans.lua\", \"modules/event_query.lua\", \"modules/skill_zh_hans.lua\", \"modules/skill_data.lua\", \"modules/skill_data2.lua\", \"modules/common_text_zh_hans.lua\"], \"local_archive\": null, \"local_dir\": null}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": null, \"backend\": \"local\", \"event_pages\": {\"candidate_titles\": 8733, \"chunk_count\": 9, \"chunk_size\": 1000, \"fetched_pages\": 8733, \"generated_at\": \"2026-12-02T10:12:51+0800\", \"max_revid\": 147435, \"max_timestamp\": \"2026-11-09T09:22:02Z\", \"missing_pages\": 0, \"template\": \"模块:事件查询\"}, \"include_patterns\": [\"modules/event_db.lua\", \"modules/event_db2.lua\", \"modules/event_text_zh_hans.lua\", \"modules/event_query.lua\", \"modules/skill_zh_hans.lua\", \"modules/skill_data.lua\", \"modules/skill_data2.lua\", \"modules/common_text_zh_hans.lua\", \"event_pages/chunk_000.json\", \"event_pages/chunk_001.json\", \"event_pages/chunk_002.json\", \"event_pages/chunk_003.json\", \"event_pages/chunk_004.json\", \"event_pages/chunk_005.json\", \"event_pages/chunk_006.json\", \"event_pages/chunk_007.json\", \"event_pages/chunk_008.json\"], \"local_archive\": null, \"local_dir\": null}"
     },
     {
       "source_key": "uma-android-automation",
@@ -27,8 +27,8 @@
       "license_notes": "GPL-3.0。本库只消费其抓取产出的 JSON 数据文件，未复制、未改写、未分发该仓库的任何代码；上游 LICENSE 原文已完整保留于 raw/ 下。数据为国际服（global）口径，与国服存在版本差，入库时逐条标注 server='global'。",
       "server": "global",
       "data_version": "7eece8ee0141963edd6c67b3ffa9a6f0d28aae8e",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": null, \"backend\": \"online-refresh\", \"include_patterns\": [\"LICENSE\", \"src/data/README.md\", \"src/data/data_version.json\", \"src/data/characters.json\", \"src/data/supports.json\", \"src/data/scenarios.json\", \"src/data/skills.json\"], \"local_archive\": null, \"local_dir\": null}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": null, \"backend\": \"local\", \"event_pages\": null, \"include_patterns\": [\"LICENSE\", \"src/data/README.md\", \"src/data/data_version.json\", \"src/data/characters.json\", \"src/data/supports.json\", \"src/data/scenarios.json\", \"src/data/skills.json\"], \"local_archive\": null, \"local_dir\": null}"
     },
     {
       "source_key": "umaai-larc",
@@ -42,8 +42,8 @@
       "license_notes": null,
       "server": "cn",
       "data_version": "d69b0c815e7e9bad503a40f0783ebb24c2f981af",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": null, \"backend\": \"online-refresh\", \"include_patterns\": [\"db/*.json\", \"UmaSimulator/GameDatabase/*\", \"UmaSimulator/Game/Game.h\", \"UmaSimulator/Game/Game.cpp\", \"UmaSimulator/SupportCard/*\", \"ConfigTemplate/*\", \"LICENSE.txt\"], \"local_archive\": null, \"local_dir\": \"LArc-source\"}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": null, \"backend\": \"local\", \"event_pages\": null, \"include_patterns\": [\"db/*.json\", \"UmaSimulator/GameDatabase/*\", \"UmaSimulator/Game/Game.h\", \"UmaSimulator/Game/Game.cpp\", \"UmaSimulator/SupportCard/*\", \"ConfigTemplate/*\", \"LICENSE.txt\"], \"local_archive\": null, \"local_dir\": \"LArc-source\"}"
     },
     {
       "source_key": "umaai-master",
@@ -57,8 +57,8 @@
       "license_notes": null,
       "server": "cn",
       "data_version": "e855d52e6bf7284269df84ab61aca4f687c19b26",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": null, \"backend\": \"online-refresh\", \"include_patterns\": [\"db/*.json\", \"UmaSimulator/GameDatabase/*\", \"UmaSimulator/Game/Game.h\", \"UmaSimulator/Game/Game.cpp\", \"UmaSimulator/SupportCard/*\", \"LICENSE.txt\", \"README.md\"], \"local_archive\": null, \"local_dir\": \"master-source\"}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": null, \"backend\": \"local\", \"event_pages\": null, \"include_patterns\": [\"db/*.json\", \"UmaSimulator/GameDatabase/*\", \"UmaSimulator/Game/Game.h\", \"UmaSimulator/Game/Game.cpp\", \"UmaSimulator/SupportCard/*\", \"LICENSE.txt\", \"README.md\"], \"local_archive\": null, \"local_dir\": \"master-source\"}"
     },
     {
       "source_key": "umaai-uaf",
@@ -72,8 +72,8 @@
       "license_notes": null,
       "server": "cn",
       "data_version": "5c310ddc3d4acccfdfbc6b94c2e53aa64907b33d",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": null, \"backend\": \"online-refresh\", \"include_patterns\": [\"db/*.json\", \"UmaSimulator/GameDatabase/*\", \"UmaSimulator/Game/Game.h\", \"UmaSimulator/Game/Game.cpp\", \"UmaSimulator/SupportCard/*\", \"ConfigTemplate/*\", \"LICENSE.txt\"], \"local_archive\": null, \"local_dir\": \"UAF-source\"}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": null, \"backend\": \"local\", \"event_pages\": null, \"include_patterns\": [\"db/*.json\", \"UmaSimulator/GameDatabase/*\", \"UmaSimulator/Game/Game.h\", \"UmaSimulator/Game/Game.cpp\", \"UmaSimulator/SupportCard/*\", \"ConfigTemplate/*\", \"LICENSE.txt\"], \"local_archive\": null, \"local_dir\": \"UAF-source\"}"
     },
     {
       "source_key": "umamusume-auto-trainer",
@@ -87,8 +87,8 @@
       "license_notes": null,
       "server": "cn",
       "data_version": "66d69ef73978b3443e9afff512279d3eeb82c297",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": \"d746322ee5a741cb6f2d11e498a4ee6b83bb36af92b6e336205910fd90bca27c\", \"backend\": \"online-refresh\", \"include_patterns\": [\"resource/umamusume/data/*.csv\", \"module/umamusume/asset/*.py\", \"module/umamusume/define.py\", \"module/umamusume/types.py\", \"module/umamusume/script/cultivate_task/event/*.py\", \"module/umamusume/scenario/*.py\", \"bot/base/localization.py\", \"README.md\"], \"local_archive\": \"UmamusumeAutoTrainer-full.zip\", \"local_dir\": null}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": \"d746322ee5a741cb6f2d11e498a4ee6b83bb36af92b6e336205910fd90bca27c\", \"backend\": \"local\", \"event_pages\": null, \"include_patterns\": [\"resource/umamusume/data/*.csv\", \"module/umamusume/asset/*.py\", \"module/umamusume/define.py\", \"module/umamusume/types.py\", \"module/umamusume/script/cultivate_task/event/*.py\", \"module/umamusume/scenario/*.py\", \"bot/base/localization.py\", \"README.md\"], \"local_archive\": \"UmamusumeAutoTrainer-full.zip\", \"local_dir\": null}"
     },
     {
       "source_key": "umasim",
@@ -102,8 +102,8 @@
       "license_notes": null,
       "server": "jp",
       "data_version": "2ddc3fdb1fe3ef7ad993dda83f49df4b0552e319",
-      "fetched_at": "2026-12-02T00:33:36+0800",
-      "notes": "{\"archive_sha256\": \"9b6731cdb7567bfb6172aac5dafaf3cebe4586f1dcadd1cc2ed344e2f4955a7d\", \"backend\": \"online-refresh\", \"include_patterns\": [\"data/*.txt\", \"data/*.md\", \"data/simulation/list.json\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/data/*.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/larc/*.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/uaf/*.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/Scenario.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ScenarioCalculator.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/simulation2/SimulationEvents.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/simulation2/OutingEvents.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/simulation2/SimulationStateUpdater.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/legend/*.kt\", \"race/src/commonMain/kotlin/io/github/mee1080/umasim/race/data/rawData.kt\", \"race/src/commonMain/kotlin/io/github/mee1080/umasim/race/data/constants.kt\", \"LICENSE\", \"README.md\"], \"local_archive\": \"umasim-full.zip\", \"local_dir\": null}"
+      "fetched_at": "2026-12-02T10:12:51+0800",
+      "notes": "{\"archive_sha256\": \"9b6731cdb7567bfb6172aac5dafaf3cebe4586f1dcadd1cc2ed344e2f4955a7d\", \"backend\": \"local\", \"event_pages\": null, \"include_patterns\": [\"data/*.txt\", \"data/*.md\", \"data/simulation/list.json\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/data/*.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/larc/*.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/uaf/*.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/Scenario.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/ScenarioCalculator.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/simulation2/SimulationEvents.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/simulation2/OutingEvents.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/simulation2/SimulationStateUpdater.kt\", \"core/src/commonMain/kotlin/io/github/mee1080/umasim/scenario/legend/*.kt\", \"race/src/commonMain/kotlin/io/github/mee1080/umasim/race/data/rawData.kt\", \"race/src/commonMain/kotlin/io/github/mee1080/umasim/race/data/constants.kt\", \"LICENSE\", \"README.md\"], \"local_archive\": \"umasim-full.zip\", \"local_dir\": null}"
     }
   ],
   "server_distribution": {
@@ -244,7 +244,7 @@
   ],
   "hint_level_convention": [
     {
-      "conflict_id": 539,
+      "conflict_id": 714,
       "entity_type": "convention:support_card_hint_level",
       "entity_id": "hint_level",
       "field": "encoding_semantics",
@@ -252,10 +252,20 @@
       "severity": "info",
       "resolution": "不做等值比对；查询层需按各自语义解释该列",
       "note": "国服 UmaAi 的 hint_level 存『绝对提示等级』，日服 umasim 的 hintLevel 存『提示等级加成量』；加成 >0 时两者恒差 1，双方均为 0 表示该卡无提示能力。字段语义不同，不可直接比等，也不构成数据错误。 实测 2110 对：恒差 1 共 1540，相等（均为 0）共 570，其他 0。",
-      "detected_at": "2026-12-02T02:51:25+0800"
+      "detected_at": "2026-12-02T11:56:39+0800"
     }
   ],
   "zh_cn_script_distribution": [
+    {
+      "entity_type": "event",
+      "script": "ja",
+      "n": 2
+    },
+    {
+      "entity_type": "event",
+      "script": "zh-Hans",
+      "n": 121
+    },
     {
       "entity_type": "race",
       "script": "ja",

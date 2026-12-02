@@ -84,18 +84,23 @@ event             事件本体（category / owner_type+owner_id / scenario_key /
 ```
 
 - **事件链**：同一 `chain_uid` 下按 `chain_index` 排序；日服外出事件用
-  `state_delta.field='outing_step'`（`op='set'`）记录推进到第几步，
-  国际服支援卡事件链用 `value_text='Event chain ended'` 标记链尾。
-- **当前规模**：事件 21340、选项 7351、奖励 8357、State Delta 23996。
-  其中 32 个选项没有任何奖励行（上游未给出数值，或该分支只做结构性状态构造），
-  此时 `rewards` 为空列表，原因写在 `event_choice.label` 的括号说明里。
-- ⚠️ **只有 3964 个事件带选项**：国际服 3829 条（`uaa-` 前缀）与日服 129 条
-  （`umasim-` 前缀）有完整的 choice/reward/delta；国服 Wiki 的 17376 条
-  （`bwiki-story:` 前缀）**只有注册表信息**（真实 `story_id`、归属、简中标题），
-  没有选项与奖励（`data_gap` P0）。适配器按前缀区分即可，不要用
+  `state_delta.field='outing_step'`（`op='set'`，81 条）记录推进到第几步，
+  国际服支援卡事件链用 `value_text='Event chain ended'`（44 条）标记链尾。
+- **当前规模**：事件 21340、选项 22792、奖励 26405、State Delta 69588。
+  其中 32 个选项没有任何奖励行（全部来自日服 `umasim-`；上游未给出数值，
+  或该分支只做结构性状态构造），此时 `rewards` 为空列表，
+  原因写在 `event_choice.label` 的括号说明里。
+- **12845 个事件带选项**：国服 8881 条（`bwiki-story:` 前缀，来自 Wiki 事件详情页）、
+  国际服 3829 条（`uaa-` 前缀）、日服 129 条（`umasim-` 前缀）、
+  自动化策略 6 条（`uat-policy:` 前缀）。⚠️ 国服 17376 行里仍有 **8495 行没有对应的
+  Wiki 详情页**（`data_gap` P1），这些行只有注册表信息（真实 `story_id`、归属、
+  简中标题），没有选项与奖励。适配器按前缀区分即可，不要用
   「查不到选项 = 该事件无奖励」的假设。
-- 国服事件的价值在于**稳定 ID**：`id_mapping(entity_type='event')` 给出 16916 条
-  `story_id`，可作为 UmaEngine 侧实机识别到事件后的主键。
+- 国服事件的价值在于**稳定 ID + 双语标题桥**：`id_mapping(entity_type='event')` 给出
+  16916 条 `story_id`，可作为 UmaEngine 侧实机识别到事件后的主键；
+  `name_entry(entity_type='event')` 以 `story_id` 为 `entity_id` 存了 8723 条日文标题
+  （覆盖 8708 个 `story_id`），其中 **7033** 个 `story_id` 同时有 `event.title`
+  （简中），因此「实机简中标题 → `story_id` → 逐选项效果」这条链已经打通（见 8.4）。
 
 三个消费入口，按用途选：
 
@@ -127,40 +132,52 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
 
 | field | 含义 | 条数 |
 | --- | --- | --- |
-| `relation` | 支援卡羁绊变化，`target` 指向支援卡/角色 | 107 |
-| `skill_pt` | 技能点 | 86 |
-| `motivation` | 心情/干劲（1~5） | 83 |
+| `skill_pt` | 技能点 | 9946 |
+| `hp` / `max_hp` | 体力 / 体力上限 | 8075 / 226 |
+| `random_status` | 随机若干项属性提升：`value_num` 为单项数值，`target` 为随机项数 | 5488 |
+| `speed` / `power` / `guts` / `stamina` / `wisdom` | 五维属性 | 5314 / 5311 / 5012 / 4707 / 4617 |
+| `relation` | 支援卡羁绊变化，`target` 指向支援卡/角色 | 5249 |
+| `motivation` | 心情/干劲（1~5） | 4834 |
+| `skill_hint` | 技能提示，`target` 为技能名，`value_num` 为提示等级 | 4446 |
+| `status_effect` | 获得/解除育成状态，`target` 为状态名（`op='set'`） | 3901 |
+| `unknown` | 未识别字段，原文保留在 `note`（**不要当 0**，见 5.2） | 1564 |
+| `skill` | 获得技能，`target` 为技能名（`op='set'`） | 446 |
+| `fan_count` | 粉丝数 | 239 |
+| `scenario_resource` | 剧本特殊资源，`target` 为资源名 | 85 |
 | `outing_step` | 外出事件链推进到的步数（`op='set'`） | 81 |
-| `speed` / `stamina` / `power` / `guts` / `wisdom` | 五维属性 | 75 / 57 / 55 / 70 / 55 |
-| `scenario_resource` | 剧本特殊资源，`target` 为资源名 | 71 |
-| `hp` / `max_hp` | 体力 / 体力上限 | 54 / 13 |
-| `skill_hint` | 技能提示，`target` 为技能名，`value_num` 为提示等级 | 37 |
 | `refresh_turn` | 外出后清爽状态持续回合数 | 16 |
-| `fan_count` | 粉丝数 | 15 |
+| `training_level` | 训练等级变化，`target` 指向训练项 | 11 |
 | `aptitude_pt` | 剧本适性点（LArc） | 9 |
-| `training_level` | 训练等级变化，`target` 指向训练项 | 9 |
 | `next_turn_specialty_rate` | 下回合得意率提升 | 8 |
-| `status_effect` | 获得状态效果，`target` 为效果名 | 6 |
-| `random_status` | 随机若干项属性提升：`value_num` 为单项数值，`target` 为随机项数 | 4 |
 | `factor` | 继承因子发动 | 3 |
-| `skill` / `race_result` | 词表保留，**当前库内 0 条** | 0 |
-| `unknown` | 未识别字段 | 0 |
+| `race_result` | 词表保留，**当前库内 0 条** | 0 |
+
+`field='unknown'` 的 1564 条按来源分为：国服详情页 **1103** 条（绝大多数是
+「之前训练对应的属性-」「当前训练属性-10」这类**指代上一次训练属性**的写法，
+无法映射到具体五维，按设计保留原文、不臆造）与国际服 **461** 条。
 
 ### 5.2 `op` 语义
 
 | op | 含义 | 条数 |
 | --- | --- | --- |
-| `add` | 加到当前值，可为负（如 `hp add -20`） | 774 |
-| `set` | 直接赋值（`outing_step`、部分剧本资源开关） | 110 |
-| `unknown` | **表达式无法求值**，原文在 `value_text`（如 `MujintoActionParam(80)`、`updateFactor()`） | 30 |
+| `add` | 加到当前值，可为负（如 `hp add -20`） | 63492 |
+| `set` | 直接赋值（`outing_step`、`status_effect`、`skill`、部分剧本资源开关） | 4489 |
+| `unknown` | **表达式无法求值**，原文在 `value_text` | 1607 |
 | `multiply` | 词表保留，当前库内 0 条 | 0 |
 
+`op='unknown'` 的 1607 条按 `field` 拆：`skill_hint` **1512**（`value_text='等级未标注'`，
+国际服只写了「与本次比赛相关的技能 hint」而没给等级）、`unknown` 81、
+`scenario_resource` 11（`MujintoActionParam(80)`、`addLowestDreamGauge()`）、
+`factor` 3（`updateFactor()`）。
+
 `op='unknown'` 的行**不能当 0 处理**：要么跳过并在决策里标记「该事件收益未知」，
-要么按 `value_text` 原文补规则。全库共 40 条 delta 带 `value_text`。
+要么按 `value_text` 原文补规则。全库共 **4556** 条 delta 带 `value_text`，
+除上述 1512 条外，其余多是**多档/区间取值的原文**（`-10/-30`、`35/45`、`5~8`），
+数值本身已结构化进 `value_num`，`value_text` 只作留档。
 
 ### 5.3 `kind` 与 `probability`
 
-- `event_reward.kind`：`deterministic` 129 / `random` 30 / `conditional` 55。
+- `event_reward.kind`：`deterministic` 15535 / `random` 6685 / `conditional` 4185。
 - `conditional` 的触发条件在 `condition_json`（`event_deltas()` 已解析为 `reward_condition`），
   选项级条件在 `choice_condition`。
 - **`probability IS NULL` 不等于必然发生**，只表示上游没给概率。
@@ -169,39 +186,62 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
   `combined_probability == 1.0` 判定「确定发生」，必须先检查 `reward_probability is None`
   与 `reward_kind`。当前库内有 **391** 条 `random` 奖励带显式概率
   （例：`umasim-friend_after_training:都留岐涼花` 的 0.04 / 0.36 两档；
-  国际服侧来自 `or (~N%)` 分支标注）。其余 3474 条 `random` 奖励的概率上游未给出。
+  国际服侧来自 `or (~N%)` 分支标注；国服详情页来自「有概率」类文本里写明的百分比）。
+  其余 **6294** 条 `random` 奖励的概率上游未给出——国服详情页的随机分支大多只写
+  「随机获得」而不给概率，**不要按等概率摊派**。
 
 ### 5.4 `parse_status` 三态与降级策略
 
 | 状态 | 条数 | 接入方处理建议 |
 | --- | --- | --- |
-| `structured` | 6325（75.69%） | 直接消费 deltas |
-| `partial` | 2013（24.09%） | 用已结构化部分 + 读 `parse_note`（说明缺什么）；期望收益会**系统性偏低**，应在搜索里标注不确定性 |
-| `unparsed` | 19（**0.23%**） | **不要当 0 收益**。`raw_text` 可能为 `NULL`（如 `automation_policy` 类，上游只有自动选项策略、无数值），此时应把该事件从候选中剔除或按「收益未知」处理 |
+| `structured` | 24010（90.93%） | 直接消费 deltas |
+| `partial` | 2275（8.62%） | 用已结构化部分 + 读 `parse_note`（说明缺什么）；期望收益会**系统性偏低**，应在搜索里标注不确定性 |
+| `unparsed` | 120（**0.45%**） | **不要当 0 收益**。`raw_text` 可能为 `NULL`（如 `automation_policy` 类，上游只有自动选项策略、无数值），此时应把该事件从候选中剔除或按「收益未知」处理 |
 
-`unparsed` 的 19 条**全部来自日服与国服自动化源**，国际服 8148 条奖励无一 `unparsed`：
-Twinkle Legends 心得/導き随机获取 11 条（候补与概率取决于运行时
-`buffGauge`/`buffList`，**不臆造概率**）、上游未提供奖励数值 6 条（`automation_policy`）、
-Legend `getMastery()` 1 条、未识别调用 `deleteBuff` 1 条。
+`unparsed` 的 120 条按来源拆：**国服详情页 101 条**、日服 13 条、
+国服自动化源（`umamusume-auto-trainer`）6 条；**国际服 8148 条奖励无一 `unparsed`**。
+
+- 国服 101 条：上游未给出该选项的效果文本 30 条、`調査中` / `调查中` 共 19 条、
+  该分支无可结构化内容 7 条，其余 45 条是长尾（各 1~2 条）——团队剧本类
+  （`团队名变为＜キャロッツ＞`、`加入新团队成员`）、繁简/日中混写、
+  含 `<br>` / `‹br›` 残留的复合句。原文全部保留在 `raw_text`。
+- 日服 13 条：Twinkle Legends 心得/導き随机获取 11 条（候补与概率取决于运行时
+  `buffGauge`/`buffList`，**不臆造概率**）、熟练度结算 1 条（`getMastery()`，
+  在并列成员中随机取一）、未识别调用 `deleteBuff` 1 条。
+- 自动化源 6 条：上游只有自动选项策略、无奖励数值（`raw_text` 为 `NULL`）。
+
 **LArc / UAF 剧本奖励已无 `unparsed`**（按剧本结构化率：LArc 87.5%、UAF 100%）。
 
-`partial` 的 2013 条中 1999 条来自国际服，缺的部分都写在 `parse_note` 里，主要是：
-`(random)` 标注但无概率（1512 条技能提示因此缺等级）、多档取值未标条件
-（如 `Energy -5/-20`）、技能提示等级未标注、`Last trained stat` 无法映射到具体五维。
-日服侧的 14 条各含 1 个 `op='unknown'` 的 delta：`剧本行动参数`（`MujintoActionParam`，
-上游计算器不在离线快照内）6 条、`bc.dreamGauge`（`addLowestDreamGauge()`）5 条、
-`继承因子`（`updateFactor()`）3 条。
+`partial` 的 2275 条 = 国际服 1999 + 国服详情页 262 + 日服 14，缺的部分都写在
+`parse_note` 里：
+
+- 国际服 1999 条：`(random)` 标注但无概率（1512 条技能提示因此缺等级）、
+  多档取值未标条件（如 `Energy -5/-20`）、`Last trained stat` 无法映射到具体五维。
+- 国服 262 条：其中 **69 条 `raw_text='无效果'` 且 0 个 delta**——上游明确写了
+  该分支无效果，这类是**真 0 收益**，与「收益未知」不同，可以直接按 0 计。
+  其余是团队综合评级上升、衣装事件分歧、「数值根据对战对手变化」等
+  离线无法求值的写法。
+- 日服 14 条：各含 1 个 `op='unknown'` 的 delta——`剧本行动参数`
+  （`MujintoActionParam`，上游计算器不在离线快照内）6 条、
+  `bc.dreamGauge`（`addLowestDreamGauge()`）5 条、`继承因子`（`updateFactor()`）3 条。
+
 `cl.unparsed_rewards()` 可拉全量待补清单（含 `event_uid` / `parse_note` / `raw_text`）。
 
 ### 5.5 `target` 的取值形态
 
 `target` 不是统一命名空间，需按 `field` 解释：
 
-- `relation` / `outing_step` → **名称**，共 100 个不同取值，**三种形态**：
-  1. **日文名** 8 个（日服源，如 `都留岐涼花`、`秋川理事長`），可反查到
-     `support_card.card_id`（见 8.2）；
+- `relation` / `outing_step` → **名称**，共 210 个不同取值，**三种形态**：
+  1. **汉字写法** 114 个（国服详情页的简中名为主，也含 `都留岐涼花`、`秋川理事長`
+     这类纯汉字日文名），其中 **87 个**能被 `name_entry` 精确命中（`name` 或
+     `name_short`，见 8.2）。剩下 27 个命中不了，分三类：简日/繁简异写
+     （`东海帝皇` vs 库内 `东海帝王`、`黃金城市` vs `黄金城市`、`美蒲波旁` vs
+     `美浦波旁`）；上游的描述性写法（`剧本对应 NPC（上游未给出具体人名）`
+     2496 条 delta、`理事长`、`大树快车的友情`）；以及**必须运行时求值**的动态表达式
+     （`当前羁绊最低的支援卡`、`理事长外最低的支援卡`、`随机两张编成中支援卡`）。
   2. **英文名** 91 个（国际服源，如 `Special Week`、`Admire Vega`）——
-     `state_delta.target` 保留上游原文，**未做名称替换**。其中 **79 个**可经
+     `state_delta.target` 保留上游原文，**未做名称替换**，因此对 `name_entry`
+     做精确匹配是 **0 命中**。其中 **79 个**可经
      `name_entry(entity_type='uma_variant', lang='en')` 反查 `chara_id`，但该表存的是
      **slug 形式**（`special-week`）、且属 UmaAi **罗马音转写**而非国际服官方译名，
      比较前须按 `uaa.slug()` 归一化（转小写 + 非字母数字折叠为 `-` + 去首尾 `-`）。
@@ -216,15 +256,23 @@ Legend `getMastery()` 1 条、未识别调用 `deleteBuff` 1 条。
        `Light Hello`，以及队伍卡 `Team Sirius`、`Heirs to the Throne`。
        注意 `Team Sirius` 与角色 `シリウスシンボリ` **无关**，勿按子串匹配。
 
-     **切勿用 `event.owner_id` 顶替 target 的 ID**：`owner_id` 指的是**事件归属者**，
-     与 target 常常不是同一实体。1029 条支援卡事件的 target 虽与 `owner_name` 同名
-     （1017 条），`owner_id` 却**全为 NULL**（见 `SOURCES.md` §3.3 与 P1 缺口
-     「支援卡事件缺 `card_id`」）；982 条角色事件的 target 只有 `Etsuko Otonashi` /
-     `Tazuna Hayakawa` / `Yayoi Akikawa` 3 个、**从不等于** `owner_name`，此时
-     `owner_id` 是主角的 `chara_id`，套用即得到**错误 ID**；6 条剧本事件的 `owner_id`
-     同样为 NULL。要 ID 请只对 target 本身做上述 slug 反查，查不到就按名称处理。
-  3. **动态表达式** 1 个：`当前羁绊最低的支援卡`
-     （`umasim-friend_after_training:秋川理事長` 选项 2），**必须运行时求值**。
+  3. **含假名的日文名** 5 个（日服源，如 `駿川たづな`、`カジノドライヴ`、
+     `スピードシンボリ`），4 个可精确命中；剩下 1 个是上游把说明文字混进了 target
+     （`勢い任せ』的技能hint等级+1br]剧本NPC`），**按脏数据处理，不要入映射表**。
+
+  **切勿用 `event.owner_id` 顶替 target 的 ID**：`owner_id` 指的是**事件归属者**，
+  与 target 常常不是同一实体。支援卡事件（`category='support_card'` /
+  `support_card_chain`）的 1555 条 relation/outing_step delta 里，1288 条 target 与
+  `owner_name` 同名，但其中 **1017 条 `owner_id` 为 NULL**——国际服那 1029 条的
+  `owner_id` **全为 NULL**（见 `SOURCES.md` §3.3 与 P1 缺口「支援卡事件缺 `card_id`」）；
+  国服详情页那 526 条虽有 `owner_id`（386 条 `owner_type='support_chara'`、
+  140 条 `support_card`），但那是**事件归属者**，与 target 指的支援卡未必是同一张。
+  3578 条角色事件的 target **从不等于** `owner_name`（只有 13 个不同取值，最高频是
+  `剧本对应 NPC（上游未给出具体人名）` 2496 条；其中国际服那 982 条只有
+  `Etsuko Otonashi` / `Yayoi Akikawa` / `Tazuna Hayakawa` 3 个），此时 `owner_id`
+  是主角的 `chara_id`，套用即得到**错误 ID**；9 条剧本/通用事件
+  （`scenario_fixed` 6 + `random_common` 3）的 `owner_id` 同样为 NULL。
+  要 ID 请只对 target 本身做上述反查，查不到就按名称处理。
 - `scenario_resource` → umasim 侧字段名。LArc：`larc.supporterPt` / `larc.strongHeart` /
   `larc.overseasExpedition` / `larc.mentalStrength` / `larc.hopeOfLArc` / `larc.frenchSkill` /
   `larc.consecutiveVictories`，以及 `turnUpdate()` 展开出的 4 个查表项
@@ -242,13 +290,20 @@ Legend `getMastery()` 1 条、未识别调用 `deleteBuff` 1 条。
 - `aptitude_pt` → `L'Arc 适性Pt`。
 - `training_level` → `uaf:全竞技项目` / `all`。
 - `next_turn_specialty_rate` → `全体支援卡`。
-- `skill_hint` / `skill` → 技能名，293 个不同取值：231 个能对上库内**技能英文名**
-  （国际服源）、29 个对上**日文名**（日服源），其余是上游的描述性写法
-  （如 `与本次比赛相关的技能`，1512 条 delta）或库内未收录的技能名。
+- `skill_hint` / `skill` → 技能名，756 个不同取值：218 个纯 ASCII（国际服英文名）、
+  208 个含假名（日服日文名）、330 个纯汉字（国服详情页的简中或日文汉字写法）。
+  按 `name_entry(entity_type='skill')` 反查，命中英文名 238 个、日文名 231 个、
+  简中名 50 个（按 `lang` 计，可重叠），**完全对不上的 250 个**多是上游的描述性写法
+  （`与本次比赛相关的技能` 1512 条 delta、`赛场/场地状况相关技能` 577 条、
+  `赛马娘固有技能` 353 条、`负面技能` 116 条）或库内未收录的技能名。
   简中技能名已覆盖 1229/2194，可用 `name('skill', skill_id)` 反查（见 8.3）。
-- `status_effect` → 效果名（`情熱ゾーン` / `ポジティブ思考` / `リフレッシュの心得` / `幸運体質`），
-  详情查 `status_effect` 表（49 条）。
-- `random_status` → **随机项数**（`1`~`5`，具体是哪几项属性由运行时决定）。
+- `status_effect` → 育成状态名，106 个不同取值，**三语并存**：`Practice Poor`（国际服）/
+  `練習ベタ`（日服）/ `不擅长练习`（国服）是同一个状态，`op` 恒为 `set`。
+  ⚠️ 它与 `status_effect` 表（49 条）**不是同一命名空间**：后者存的是支援卡效果 /
+  技能效果 / 剧本 buff 名（`友情ボーナス`、`やる気効果アップ`），实测与这 106 个
+  target **0 命中**，不要拿它做 join；要落到 UmaAi 的布尔位需自建映射表（见 6）。
+- `random_status` → **随机项数**（`1`~`5`，具体是哪几项属性由运行时决定；
+  另有 85 条 `target IS NULL`，表示上游没写项数）。
 
 ## 6. UmaAi 适配器字段映射
 
@@ -363,7 +418,8 @@ cl.id_mappings("uma_variant", jp_id=1060)   # 列表形式，可按 entity_type 
 ### 8.2 反查：`relation.target` 名称 → `card_id`
 
 `state_delta.target` 里的羁绊对象是名称，适配器需要反查。用 `name_entry` 精确匹配即可
-（当前 9 个不同取值命中 8 个）：
+（当前 210 个不同取值命中 **91** 个，且这 91 个都能命中 `support_card`；命中的全是
+汉字写法，**英文名 0 命中**，必须先按 `uaa.slug()` 归一化，见 5.5）：
 
 ```python
 row = cl._one("SELECT entity_type, entity_id FROM name_entry "
@@ -386,8 +442,8 @@ card_id = int(row["entity_id"]) if row and row["entity_type"] == "support_card" 
 | `friend_chara` | 8 | 8 | **0** | 0 | 0% | 0% |
 | 合计 | 3575 | — | **2281** | **1974** | **63.80%** | **55.22%** |
 
-- 两个口径的差别在 `name_entry.script`：`zh-Hans`（**4051** 条）是真实简中，
-  `ja`（**308** 条）是上游把日文原文塞进了 `lang='zh-CN'`。
+- 两个口径的差别在 `name_entry.script`：`zh-Hans`（**4172** 条）是真实简中，
+  `ja`（**310** 条）是上游把日文原文塞进了 `lang='zh-CN'`。
   **判断是否真有简中译名要看 `script`，不要只看 `lang`。**
 - `name(entity_type, entity_id, lang="zh-CN")` 默认按 `LANG_FALLBACK = ("zh-CN","ja","en")`
   回退，所以拿到的可能是日文；要严格区分用 `bilingual()`（缺失返回 `None`，不填充、不猜测）。
@@ -399,6 +455,29 @@ card_id = int(row["entity_id"]) if row and row["entity_type"] == "support_card" 
   `name()` 默认返回既有国服源（`CN_SOURCE_ORDER` 只含三个 UmaAi 分支），
   要拿全部别名用 `names()`；差异明细在 `data_conflict`（`field='name_zh_cn(text_data_6/75)'`）。
   做 OCR 对齐时建议**两套写法都进候选表**。
+
+### 8.4 事件标题桥：简中 ↔ 日文 ↔ `story_id`
+
+上表不含事件。国服事件有两个标题来源，**不要混用**：
+
+| 位置 | 内容 | 规模 |
+| --- | --- | --- |
+| `event.title`（`title_lang='zh-CN'`） | 注册表（`模块:事件简中数据库内容`）给的简中标题 | 11495 行；另 5881 行上游未给出，为 `NULL` |
+| `name_entry(entity_type='event', lang='ja')` | 详情页 `事件名` 字段的日文原标题，`entity_id` = `story_id` | 8723 条 / 8708 个 `story_id` |
+| `name_entry(entity_type='event', lang='zh-CN')` | 详情页 `中文名` 字段（多数页留空） | 123 条 |
+
+- `event_uid` 形如 `bwiki-story:<owner_type>:<owner_id>:<story_id>`，**末段就是
+  `story_id`**，与 `name_entry.entity_id`、`id_mapping.cn_id` 同值，可直接字符串拼接互查。
+- **7033** 个 `story_id` 同时有日文标题与简中标题，这是目前唯一的**跨服事件对齐锚点**。
+  国际服（英文）事件上游不含任何游戏内 ID，只能靠标题相似度对齐，
+  **不建议在生产里这么做**（`data_gap` P0「跨服事件对齐」）。
+- 详情页的 `中文名` 只在注册表缺标题时才补写 `event.title`，**绝不覆盖**既有简中标题；
+  本次构建补写 0 行（`reports/_build_report.json` 的 `biliwiki_events.titles_filled`）。
+- 160 条选项存在中日数值差（如日文 `1/4/20` vs 简中 `1/4/30`），已按「国服口径优先」
+  入 `state_delta`，双方原值留在
+  `data_conflict(entity_type='event', field='option{N}_effect_values')`（`info` 级，不覆盖）。
+- 15 个 `story_id` 对应多个 Wiki 详情页，入库时取权威页，
+  冲突登记在 `data_conflict(field='event_pages')`；另有 3 页经 `short_story_id` 回退匹配。
 
 ## 9. 剧本常量、评分表与训练基础值
 
@@ -434,21 +513,23 @@ cl.training_bases(status_type="speed")    # 训练基础值（全库 25 行，�
 ## 10. 缺口、冲突与审计接口
 
 ```python
-cl.gaps("P0")                        # 2 条：国服事件缺逐选项效果、跨服事件缺共享键
+cl.gaps("P0")                        # 1 条：跨服事件对齐（国际服事件仍无共享键）
 cl.conflicts(severity="error")       # 0 条：支援卡类型 5/6 的矛盾已排查完毕，降级为 warn 留档
 cl.conflicts(severity="warn")        # 54 条：含 4 条简中译名异写（已裁决，落败写法保留为别名）
-cl.coverage_stat("events.structured_ratio")     # 0.7569
+cl.coverage_stat("events.structured_ratio")     # 0.9093
 cl.provenance("support_card", row_key="30042")  # 该行来源、原始文件、是否已交叉验证
-cl.raw_files("umasim")               # 原始文件 sha256 清单（全库 166 个，可按来源过滤）
+cl.raw_files("umasim")               # 原始文件 sha256 清单（全库 175 个，可按来源过滤）
 ```
 
-- `data_gap` 共 14 条（P0 2 / P1 7 / P2 5）；`data_conflict` 共 591 条
-  （error 0 / warn 54 / info 537）。每条冲突都有 `resolution` 说明，`values_json` 保留双方原值。
-  `info` 级 537 条中 323 条是简中译名双写法、213 条是技能 SP 价格的跨服版本差，
-  **均不覆盖既有值**，只作留档。
-- 溯源：`row_provenance` 37552 行，其中 9215 行（24.54%）已完成跨源交叉验证。
-  占比下降是分母扩大所致——新增的 23077 行来自国服 Wiki 事件注册表与国际服事件，
-  两者都是单源独有数据。`is_cross_validated=0` 不代表数据错，只代表**只有一个来源**。
+- `data_gap` 共 15 条（P0 1 / P1 8 / P2 6）；`data_conflict` 共 766 条
+  （error 0 / warn 54 / info 712）。每条冲突都有 `resolution` 说明，`values_json` 保留双方原值。
+  `info` 级 712 条的构成：323 条简中译名双写法（`name_zh_cn(text_data_75)` 300 +
+  `text_data_6` 23）、213 条技能 SP 价格的跨服版本差、**160 条国服事件选项的中日数值差**
+  （`option1~4_effect_values`，以简中入库、日文留档）、15 条一个 `story_id` 对应多个
+  Wiki 详情页（`event_pages`）、1 条 `hint_level` 编码语义说明，**均不覆盖既有值**。
+- 溯源：`row_provenance` 46383 行，其中 9215 行（19.87%）已完成跨源交叉验证。
+  占比继续下降是分母扩大所致——`event` 21334 行与 `name_entry` 10703 行都是单源独有数据
+  （`cross_validated=0`）。`cross_validated=0` 不代表数据错，只代表**只有一个来源**。
 - 决策引擎侧建议：把 `parse_status != 'structured'` 与「该回合无事件数据」都视为
   **模型不确定性**，在搜索中降低该分支置信度或触发实机验证，而不是按 0 收益计算。
 - 本库无法提供的数据一律能在 `data_gap` 里查到，接入方应据此决定降级策略，
@@ -460,18 +541,20 @@ cl.raw_files("umasim")               # 原始文件 sha256 清单（全库 166 �
 $env:PYTHONIOENCODING = 'utf-8'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 cd E:\UmaData
-python scripts\build_db.py --json reports\_build_report.json        # 整库重建，约 6s
+python scripts\build_db.py --json reports\_build_report.json        # 整库重建，约 38s
 python scripts\report.py --out reports                              # 5 份报告（md + json）
 python scripts\validate_db.py --json reports\_validate_report.json  # 当前 PASS=40 WARN=0 FAIL=0 INFO=5
-python scripts\run_tests.py -v                                      # 313 个用例，约 40s
+python scripts\run_tests.py -v                                      # 389 个用例，约 5 分钟
 
-# 需要刷新两个在线源时（GitHub 系可能要走代理）：
-python scripts\fetch_sources.py --refresh-online
+# 需要刷新在线源时（GitHub 系可能要走本机代理，wiki.biligame.com 可直连）：
+python scripts\fetch_sources.py --refresh-online            # GitHub 系快照
+python scripts\fetch_sources.py --refresh-event-pages       # 国服事件详情页（8733 页，耗时较长）
+python scripts\fetch_sources.py --refresh-event-pages --event-pages-limit 50   # 只抓前 50 页，调试用
 ```
 
 - 构建**可重复**：同一份 `raw/` 两次构建逐表内容指纹一致（`tests/test_build_validate.py`
   守护，时间戳类列已列入 `VOLATILE_COLUMNS` 白名单）。
-- `validate_db.py` 会复核 166 个原始文件的 sha256；对不上说明 `raw/` 被改过，
+- `validate_db.py` 会复核 175 个原始文件的 sha256；对不上说明 `raw/` 被改过，
   此时应重跑 `scripts/fetch_sources.py`（默认 `backend=local`，离线源从本机快照
   **只读**抽取、在线源复用 `raw/` 缓存，无需联网）。
 - UmaEngine 侧建议在启动日志里记录 `import_run.finished_at` 与 `raw/_manifest.json`
@@ -483,9 +566,16 @@ python scripts\fetch_sources.py --refresh-online
   仅 44.41%，`skill` 简中名只覆盖 56.02%）；事件用 `event_uid` 或国服 `story_id`。
 - 不要把 `probability IS NULL` 或 `combined_probability == 1.0` 当成「必然发生」。
 - 不要把 `parse_status='unparsed'` 的奖励当 0 收益（会让搜索系统性偏向这些选项）。
-- 不要把「国服 Wiki 事件查不到选项」当成「该事件无奖励」——那 17376 条只有注册表。
+  唯一例外：国服 69 条 `raw_text='无效果'` 的 `partial` 奖励，是上游明确写的**真 0 收益**。
+- 不要把「国服 Wiki 事件查不到选项」当成「该事件无奖励」——17376 行里 **8495 行还没有
+  详情页**（`data_gap` P1），那只是没抓到，不是没效果。
 - 不要把 `op='unknown'` 的 delta 当 0（1607 条，其中 1512 条是「技能提示等级未标注」，
-  原文在 `value_text`）；`field='unknown'` 的 461 条同样应直接跳过。
+  原文在 `value_text`）；`field='unknown'` 的 1564 条（国服 1103 + 国际服 461）
+  同样应直接跳过，多为「之前训练对应的属性」这类离线无法求值的指代写法。
+- 不要拿 `status_effect` 表去 join `state_delta.field='status_effect'` 的 `target`
+  （两者不是同一命名空间，实测 0 命中）。
+- 不要用国际服事件去对齐国服 `story_id`（国际服上游无游戏内 ID）；跨服桥只有
+  「国服简中标题 ↔ 日文标题」这一座（见 8.4）。
 - 不要混用两侧 `hint_level`（编码语义不同）。
 - 不要用 `lang='zh-CN'` 判断是否已翻译（要看 `script='zh-Hans'`）。
 - 不要把 `server` 列当「该服是否实装」（它记录的是**该行入库来源**的归属）。

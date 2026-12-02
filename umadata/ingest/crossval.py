@@ -857,6 +857,8 @@ def build_id_mappings(ctx: Ctx) -> dict:
             "cn_id": story_id, "jp_id": None, "global_id": None,
             "confidence": "high", "method": "bwiki_story_id",
             "note": "国服真实 story_id（模块:事件数据库 single_mode_story_data）；"
+                    "同一 story_id 的日文标题见 name_entry(entity_type='event', "
+                    "lang='ja')、简中标题见 event.title，构成跨服对照的国服一侧；"
                     "日服/国际服离线源均未提供可比对的事件 ID，故 jp_id/global_id 留空",
         })
 
@@ -917,18 +919,18 @@ def mark_cross_validated(ctx: Ctx) -> dict:
 
 # 静态缺口：与「本次构建实际入库了多少」无关、长期成立的结构性缺口。
 # 已随国服 Wiki / 国际服数据接入而解决的项（角色与支援卡事件注册表、事件简中标题、
-# 技能简中名、事件真实 ID）不再列在这里；带具体规模的残余缺口由 residual_gaps() 计算。
+# 技能简中名、事件真实 ID、国服事件逐选项效果）不再列在这里；
+# 带具体规模的残余缺口由 residual_gaps() 计算。
 GAPS = (
-    ("P0", "国服事件选项与奖励",
-     "国服事件已入库真实 story_id、归属与简中标题，但缺少逐选项的效果数值",
-     "国服 Bilibili Wiki 的 模块:事件数据库 只提供 single_mode_story_data 注册表；"
-     "选项与效果文本未在数据模块中按 story_id 结构化对齐",
-     "国服游戏内文本表（story_id → 选项/效果），或国服 Wiki 事件详情页逐页抓取"),
     ("P0", "跨服事件对齐",
-     "国际服（英文）事件与国服 story_id 之间没有共享键，未建立 event 级 id_mapping",
-     "steve1316/uma-android-automation 以「归属名 + 英文标题」索引事件，不含任何游戏内 ID；"
-     "英文标题与国服简中标题之间不存在可靠的一对一对照，不做臆测匹配",
-     "国际服游戏内 story_id（上游抓取器可扩展），或人工双语标题对照表"),
+     "国服 story_id 已与日文/简中标题建立对照，但国际服（英文）事件仍无共享键，"
+     "无法把国服的逐选项效果接到国际服事件行上",
+     "国服 Wiki 事件详情页给出 story_id ↔ 日文标题 ↔ 简中标题（已写入 name_entry），"
+     "这是目前唯一可靠的一座桥；而 steve1316/uma-android-automation 以"
+     "「归属名 + 英文标题」索引事件、不含任何游戏内 ID，日服 umasim 也只有合成的"
+     "「类别＋日文角色名」键。英文标题与日文/简中标题之间不存在可靠的一对一对照，"
+     "不做臆测匹配",
+     "国际服游戏内 story_id（上游抓取器可扩展），或官方/人工三语标题对照表"),
     ("P1", "支援卡事件缺 card_id",
      "国际服支援卡事件以角色/友人/队伍名索引，未提供 card_id，无法与 support_card 表连接",
      "上游 supports.json 的键是支援卡所对应角色的英文名，同一名角色可能对应多张支援卡",
@@ -1043,6 +1045,44 @@ def residual_gaps(ctx: Ctx) -> list[tuple]:
                 "模块:事件简中数据库内容 的 text_data_181 未覆盖全部 story_id / "
                 "short_story_id，缺失部分保留 title=NULL，不用日文或英文标题顶替",
                 "国服 Wiki 后续版本的 模块:事件简中数据库内容"))
+
+    row = ctx.conn.execute(
+        """SELECT COUNT(*) AS total,
+                  SUM(EXISTS(SELECT 1 FROM event_choice ch WHERE ch.event_id = e.event_id))
+                      AS with_choices
+           FROM event e WHERE e.source_key='biligame-wiki'""").fetchone()
+    if row and row["total"]:
+        without = int(row["total"]) - int(row["with_choices"] or 0)
+        if without:
+            gaps.append((
+                "P1", "国服事件详情页覆盖不全",
+                f"国服事件注册表 {int(row['total'])} 行（事件×归属）中 {without} 行"
+                "没有对应的 Wiki 事件详情页，因此仍无选项与效果",
+                "详情页按「正文页引用 模块:事件查询」枚举，Wiki 只为其中一部分 story_id "
+                "建了页面；另有极少数详情页因缺 ID、ID 不在注册表中、或 short_story_id "
+                "一对多而无法挂载（明细见构建报告 biliwiki_events.unmatched_pages_sample）",
+                "国服 Wiki 补齐其余事件详情页后重新执行 "
+                "scripts/fetch_sources.py --refresh-event-pages"))
+
+    row = ctx.conn.execute(
+        """SELECT COUNT(*) AS total,
+                  SUM(parse_status='unparsed') AS unparsed,
+                  SUM(parse_status='partial') AS partial
+           FROM event_reward WHERE source_key='biligame-wiki'""").fetchone()
+    if row and row["total"] and int(row["unparsed"] or 0):
+        samples = [r[0] for r in ctx.conn.execute(
+            """SELECT raw_text FROM event_reward
+               WHERE source_key='biligame-wiki' AND parse_status='unparsed'
+                 AND raw_text IS NOT NULL
+               GROUP BY raw_text ORDER BY COUNT(*) DESC LIMIT 5""")]
+        gaps.append((
+            "P2", "国服事件效果未能全部结构化",
+            f"国服事件详情页 {int(row['total'])} 条奖励中 {int(row['unparsed'])} 条"
+            f"未能结构化、{int(row['partial'] or 0)} 条部分结构化，原文保留在 raw_text"
+            f"（高频样例：{'；'.join(samples)}）",
+            "未识别的多是没有数值的散文式效果（如「团队综合评级上升」「无法参加比赛」）"
+            "与上游标注「調査中」的条目；DELTA_FIELDS 无对应字段，不做臆造映射",
+            "扩充 DELTA_FIELDS 词表，或国服 Wiki 补齐数值后重新抓取"))
 
     return gaps
 

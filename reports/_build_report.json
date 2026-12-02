@@ -465,6 +465,82 @@
       "variant_costume_names": 161
     }
   },
+  "biliwiki_events": {
+    "status": "ok",
+    "pages": 8733,
+    "matched_story_ids": 8708,
+    "matched_event_rows": 8885,
+    "choices": 15441,
+    "rewards": 18048,
+    "deltas": 45592,
+    "by_parse_status": {
+      "partial": 262,
+      "structured": 17685,
+      "unparsed": 101
+    },
+    "by_field": {
+      "skill_pt": 6628,
+      "hp": 4106,
+      "power": 3981,
+      "speed": 3958,
+      "guts": 3900,
+      "stamina": 3624,
+      "wisdom": 3592,
+      "random_status": 3479,
+      "relation": 3125,
+      "motivation": 3095,
+      "status_effect": 2659,
+      "skill_hint": 1941,
+      "unknown": 1103,
+      "skill": 292,
+      "max_hp": 103,
+      "fan_count": 6
+    },
+    "names": {
+      "ja": 8723,
+      "zh-CN": 123
+    },
+    "titles_filled": 0,
+    "multi_page_story_ids": 15,
+    "matched_by_short_story_id": 3,
+    "value_conflicts": 164,
+    "unmatched_pages": {
+      "no_id": 6,
+      "not_in_registry": 4
+    },
+    "unmatched_pages_sample": {
+      "no_id": [
+        "大和赤骥/楽しめ!一番!#ID缺失",
+        "大和赤骥/楽しめ！1番#ID缺失",
+        "目白光明/夏合宿(2年目)にて#ID缺失",
+        "目白多伯/喜んでくれるかな…#ID缺失",
+        "荒漠英雄/読書少女と魔法少女？#ID缺失"
+      ],
+      "not_in_registry": [
+        "伏特加/挑め、\"宿命\"#501008734",
+        "大和赤骥/リアクションも1番!?#80100903",
+        "好歌剧/夜ふかし気味で……#501000000",
+        "成田白仁/レースプランナー·プライアン#标题错误"
+      ]
+    },
+    "top_unparsed_atoms": [
+      "調査中",
+      "全体团队成员基础能力上升",
+      "团队综合评级上升",
+      "加入新成员",
+      "无法参加比赛",
+      "依据课程次数获得技能点",
+      "根据选择产生衣装特有事件分歧",
+      "团队等级下降",
+      "秋川理事长的羁绊5",
+      "随机一种属性+~10",
+      "调查中",
+      "第二年11月后半变得不能参加比赛",
+      "第二年12月后半不再能参加比赛",
+      "可以和安心泽刺刺美外出",
+      "连续事件结束"
+    ]
+  },
   "uaa": {
     "status": "ok",
     "chara_index_size": 93,
@@ -714,13 +790,17 @@
       }
     },
     "name_scripts": {
-      "total_classified": 8918,
+      "total_classified": 17764,
       "by_script": {
-        "ja": 4065,
-        "zh-Hans": 4051,
+        "ja": 12790,
+        "zh-Hans": 4172,
         "latin": 802
       },
       "by_entity": {
+        "event": {
+          "ja": 8725,
+          "zh-Hans": 121
+        },
         "friend_chara": {
           "ja": 8
         },
@@ -853,18 +933,18 @@
       "uma_variant": 726
     },
     "gaps": {
-      "gaps": 14,
-      "static_gaps": 10,
-      "residual_gaps": 4
+      "gaps": 15,
+      "static_gaps": 9,
+      "residual_gaps": 6
     }
   },
   "stats": {
     "tables": {
       "source": 7,
-      "raw_file": 166,
+      "raw_file": 175,
       "import_run": 1,
-      "row_provenance": 37552,
-      "name_entry": 8918,
+      "row_provenance": 46383,
+      "name_entry": 17764,
       "uma": 146,
       "uma_variant": 276,
       "uma_variant_status": 4823,
@@ -891,17 +971,17 @@
       "scenario_constant": 58,
       "score_table": 8403,
       "event": 21340,
-      "event_choice": 7351,
-      "event_reward": 8357,
-      "state_delta": 23996,
+      "event_choice": 22792,
+      "event_reward": 26405,
+      "state_delta": 69588,
       "status_effect": 49,
       "factor": 1,
       "factor_value": 1360,
       "id_mapping": 19234,
       "doc_note": 16,
       "enum_term": 58,
-      "data_conflict": 591,
-      "data_gap": 14,
+      "data_conflict": 766,
+      "data_gap": 15,
       "coverage_stat": 0
     },
     "entities": {
@@ -922,9 +1002,9 @@
       "course": 137,
       "uma_goal": 1615,
       "event": 21340,
-      "event_choice": 7351,
-      "event_reward": 8357,
-      "state_delta": 23996
+      "event_choice": 22792,
+      "event_reward": 26405,
+      "state_delta": 69588
     },
     "names": {
       "uma": {
@@ -1007,24 +1087,24 @@
     },
     "events": {
       "events": 21340,
-      "event_choices": 7351,
-      "event_rewards": 8357,
-      "state_deltas": 23996,
-      "reward_structured": 6325,
-      "reward_partial": 2013,
-      "reward_unparsed": 19,
-      "structured_ratio": 0.7569,
-      "unparsed_ratio": 0.0023,
+      "event_choices": 22792,
+      "event_rewards": 26405,
+      "state_deltas": 69588,
+      "reward_structured": 24010,
+      "reward_partial": 2275,
+      "reward_unparsed": 120,
+      "structured_ratio": 0.9093,
+      "unparsed_ratio": 0.0045,
       "choices_without_reward": 32,
       "by_parse_status": {
-        "partial": 2013,
-        "structured": 6325,
-        "unparsed": 19
+        "partial": 2275,
+        "structured": 24010,
+        "unparsed": 120
       },
       "by_kind": {
-        "conditional": 118,
-        "deterministic": 4374,
-        "random": 3865
+        "conditional": 4185,
+        "deterministic": 15535,
+        "random": 6685
       },
       "by_category": {
         "character": 17012,
@@ -1044,22 +1124,22 @@
         "scenario_before_predict": 1
       },
       "distinct_delta_fields": {
-        "hp": 3969,
-        "skill_pt": 3318,
-        "skill_hint": 2505,
-        "relation": 2124,
-        "random_status": 2009,
-        "motivation": 1739,
-        "speed": 1356,
-        "power": 1330,
-        "status_effect": 1242,
-        "guts": 1112,
-        "stamina": 1083,
-        "wisdom": 1025,
-        "unknown": 461,
-        "fan_count": 233,
-        "skill": 154,
-        "max_hp": 123,
+        "skill_pt": 9946,
+        "hp": 8075,
+        "random_status": 5488,
+        "speed": 5314,
+        "power": 5311,
+        "relation": 5249,
+        "guts": 5012,
+        "motivation": 4834,
+        "stamina": 4707,
+        "wisdom": 4617,
+        "skill_hint": 4446,
+        "status_effect": 3901,
+        "unknown": 1564,
+        "skill": 446,
+        "fan_count": 239,
+        "max_hp": 226,
         "scenario_resource": 85,
         "outing_step": 81,
         "refresh_turn": 16,
@@ -1069,7 +1149,7 @@
         "factor": 3
       },
       "probabilistic_rewards": 391,
-      "conditional_rewards": 2095
+      "conditional_rewards": 6162
     },
     "scenarios": {
       "larc": {
@@ -1119,34 +1199,35 @@
       "_support_card_total": 568
     },
     "conflicts": {
-      "total": 591,
+      "total": 766,
       "by_severity": {
-        "info": 537,
+        "info": 712,
         "warn": 54
       },
       "by_entity_type": {
         "support_card": 304,
         "skill": 213,
+        "event": 175,
         "support_card_level": 48,
         "uma": 23,
         "enum:support_card_type": 2,
         "convention:support_card_hint_level": 1
       },
-      "gaps": 14,
+      "gaps": 15,
       "gaps_by_priority": {
-        "P0": 2,
-        "P1": 7,
-        "P2": 5
+        "P0": 1,
+        "P1": 8,
+        "P2": 6
       }
     },
     "provenance": {
       "sources": 7,
-      "raw_files": 166,
-      "raw_bytes": 19284925,
-      "provenance_rows": 37552,
+      "raw_files": 175,
+      "raw_bytes": 26639761,
+      "provenance_rows": 46383,
       "cross_validated_rows": 9215,
       "by_source": {
-        "biligame-wiki": 18605,
+        "biligame-wiki": 27436,
         "uma-android-automation": 4472,
         "umaai-larc": 2417,
         "umaai-master": 2944,
@@ -1356,13 +1437,17 @@
         }
       },
       "name_scripts": {
-        "total_classified": 8918,
+        "total_classified": 17764,
         "by_script": {
-          "ja": 4065,
-          "zh-Hans": 4051,
+          "ja": 12790,
+          "zh-Hans": 4172,
           "latin": 802
         },
         "by_entity": {
+          "event": {
+            "ja": 8725,
+            "zh-Hans": 121
+          },
           "friend_chara": {
             "ja": 8
           },
@@ -1495,11 +1580,11 @@
         "uma_variant": 726
       },
       "gaps": {
-        "gaps": 14,
-        "static_gaps": 10,
-        "residual_gaps": 4
+        "gaps": 15,
+        "static_gaps": 9,
+        "residual_gaps": 6
       }
     }
   },
-  "elapsed_seconds": 5.51
+  "elapsed_seconds": 37.92
 }

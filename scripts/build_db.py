@@ -21,7 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from umadata import db, paths, stats  # noqa: E402
 from umadata.ingest import (  # noqa: E402
-    biliwiki, crossval, events, provenance, umaai, umasim, uaa, uat,
+    biliwiki, biliwiki_events, crossval, events, provenance, umaai, umasim,
+    uaa, uat,
 )
 
 
@@ -70,6 +71,21 @@ def build(db_path: str, verbose: bool = True) -> dict:
         else:
             print(f"[6/8] BWIKI(国服) 跳过：{bw.get('status')}")
 
+    # 国服事件详情页（{{事件}} 模板）：选项、逐分支效果、以及 story_id↔日文标题桥。
+    # 必须排在 biliwiki 之后（依赖它写入的 event 注册表行），crossval 之前
+    # （依赖 name_entry 里的日文标题做跨服对照与 script 分级）。
+    report["biliwiki_events"] = biliwiki_events.ingest_all(ctx, conflicts)
+    if verbose:
+        bwe = report["biliwiki_events"]
+        if bwe.get("status") == "ok":
+            print(f"      国服事件详情页：story_id={bwe['matched_story_ids']} "
+                  f"choices={bwe['choices']} rewards={bwe['rewards']} "
+                  f"deltas={bwe['deltas']} "
+                  f"unparsed={bwe['by_parse_status'].get('unparsed', 0)} "
+                  f"日文标题={bwe['names']['ja']} 简日数值差异={bwe['value_conflicts']}")
+        else:
+            print(f"      国服事件详情页跳过：{bwe.get('status')}")
+
     report["uaa"] = uaa.ingest_all(ctx, conflicts)
     if verbose:
         ua = report["uaa"]
@@ -109,6 +125,8 @@ def build(db_path: str, verbose: bool = True) -> dict:
                                       "events_cn_registry": (report["biliwiki"]
                                                              .get("events", {})
                                                              .get("events")),
+                                      "events_cn_choices": (report["biliwiki_events"]
+                                                            .get("choices")),
                                       "events_global": (report["uaa"]
                                                         .get("totals", {})
                                                         .get("events")),

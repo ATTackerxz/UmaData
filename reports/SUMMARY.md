@@ -1,10 +1,10 @@
 # UmaData 数据总览
 
-- 生成时间：2026-12-02 02:52:08 +0800
+- 生成时间：2026-12-02 11:57:57 +0800
 - 数据库：`UmaData.db`（本文件由 `scripts/report.py` 自动生成）
-- 数据源：7 个；原始文件：166 个；表：43 张
+- 数据源：7 个；原始文件：175 个；表：43 张
 
-- 最近导入：run_id=1 状态=ok 完成于 2026-12-02T02:51:28+0800
+- 最近导入：run_id=1 状态=ok 完成于 2026-12-02T11:57:12+0800
 
 ## 核心统计（任务要求口径）
 
@@ -19,23 +19,23 @@
 |   支援卡·日服来源 | 134 |
 |   已回填 card_type | 568 |
 | 事件数量（event） | 21340 |
-| 事件选项数量（event_choice） | 7351 |
-| 事件奖励数量（event_reward） | 8357 |
-|   已结构化（structured） | 6325 |
-|   部分结构化（partial） | 2013 |
-|   无法解析（unparsed） | 19 |
-| State Delta 条数（state_delta） | 23996 |
-| 无法解析奖励占比 | 0.23% |
-| 奖励结构化率 | 75.69% |
+| 事件选项数量（event_choice） | 22792 |
+| 事件奖励数量（event_reward） | 26405 |
+|   已结构化（structured） | 24010 |
+|   部分结构化（partial） | 2275 |
+|   无法解析（unparsed） | 120 |
+| State Delta 条数（state_delta） | 69588 |
+| 无法解析奖励占比 | 0.45% |
+| 奖励结构化率 | 90.93% |
 | 技能数量（skill） | 2194 |
 | 赛事数量（race） | 376 |
 | 赛道数量（course） | 137 |
 | 育成目标数量（uma_goal） | 1615 |
 | 国服名称映射覆盖率（含上游未翻译） | 63.80% |
 | 国服名称映射覆盖率（仅真实简中） | 55.22% |
-| 跨源冲突数量（data_conflict） | 591 |
-| 已知数据缺口（data_gap） | 14 |
-| 溯源行数 / 已交叉验证 | 37552 / 9215（24.54%） |
+| 跨源冲突数量（data_conflict） | 766 |
+| 已知数据缺口（data_gap） | 15 |
+| 溯源行数 / 已交叉验证 | 46383 / 9215（19.87%） |
 
 ## 剧本覆盖率
 
@@ -83,36 +83,36 @@
 
 | 奖励类型 | 数量 |
 |---|---|
-| conditional | 118 |
-| deterministic | 4374 |
-| random | 3865 |
+| conditional | 4185 |
+| deterministic | 15535 |
+| random | 6685 |
 
 | 解析状态 | 数量 |
 |---|---|
-| partial | 2013 |
-| structured | 6325 |
-| unparsed | 19 |
+| partial | 2275 |
+| structured | 24010 |
+| unparsed | 120 |
 
 State Delta 字段使用频次（前 25）：
 
 | 字段 | 条数 |
 |---|---|
-| hp | 3969 |
-| skill_pt | 3318 |
-| skill_hint | 2505 |
-| relation | 2124 |
-| random_status | 2009 |
-| motivation | 1739 |
-| speed | 1356 |
-| power | 1330 |
-| status_effect | 1242 |
-| guts | 1112 |
-| stamina | 1083 |
-| wisdom | 1025 |
-| unknown | 461 |
-| fan_count | 233 |
-| skill | 154 |
-| max_hp | 123 |
+| skill_pt | 9946 |
+| hp | 8075 |
+| random_status | 5488 |
+| speed | 5314 |
+| power | 5311 |
+| relation | 5249 |
+| guts | 5012 |
+| motivation | 4834 |
+| stamina | 4707 |
+| wisdom | 4617 |
+| skill_hint | 4446 |
+| status_effect | 3901 |
+| unknown | 1564 |
+| skill | 446 |
+| fan_count | 239 |
+| max_hp | 226 |
 | scenario_resource | 85 |
 | outing_step | 81 |
 | refresh_turn | 16 |

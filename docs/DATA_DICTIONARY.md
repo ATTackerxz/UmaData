@@ -195,29 +195,47 @@
 
 | 取值 | 含义 | 当前数量 |
 | --- | --- | --- |
-| `deterministic` | 确定性奖励，选择该选项必然获得 | 4374 |
-| `random` | 随机奖励，值来自区间（`state_delta.value_text` 形如 `3~7`）或带触发概率 | 3865 |
-| `conditional` | 条件性奖励，`condition_json` 记录触发条件表达式 | 118 |
+| `deterministic` | 确定性奖励，选择该选项必然获得 | 15535 |
+| `random` | 随机奖励，值来自区间（`state_delta.value_text` 形如 `3~7`）或带触发概率 | 6685 |
+| `conditional` | 条件性奖励，`condition_json` 记录触发条件表达式 | 4185 |
 
 同一个选项可以同时挂多条 reward（确定性 + 随机 + 条件并存）。
+
+`conditional` 与 `random` 的绝大多数来自国服事件详情页：上游用条件标签
+（`成功时：` / `失败时：` / `G1：` / `共通：` / `op以下：` 等）把一个选项切成若干
+**结果分支**，每个分支写一条 `event_reward`，标签原文存进 `condition_json`
+（形如 `{"condition": "成功时"}`）；标签含「随机 / 概率 / ランダム」或
+「或（二选一）」的分支记为 `random`。**这类分支的触发概率上游没有给出**，
+`probability` 一律留 `NULL`，不臆造。
 
 ### 4.2 `event_reward.parse_status`
 
 | 取值 | 含义 | 当前数量 | 占比 |
 | --- | --- | --- | --- |
-| `structured` | 已完全结构化，**至少有 1 条 `state_delta`** | 6325 | 75.69% |
-| `partial` | 部分结构化：主体已解析，但仍有无法求值的子表达式（保留在 `raw_text`，并在 `parse_note` 说明） | 2013 | 24.09% |
-| `unparsed` | 无法解析，原文保留在 `raw_text`，原因写在 `parse_note` | 19 | **0.23%** |
+| `structured` | 已完全结构化，**至少有 1 条 `state_delta`** | 24010 | 90.93% |
+| `partial` | 部分结构化：主体已解析，但仍有无法求值的子表达式（保留在 `raw_text`，并在 `parse_note` 说明） | 2275 | 8.62% |
+| `unparsed` | 无法解析，原文保留在 `raw_text`，原因写在 `parse_note` | 120 | **0.45%** |
 
 校验规则（有测试守护）：`structured` 必有 delta；`unparsed` 必无 delta；
 `partial` / `unparsed` 必有非空 `parse_note`。
 
-`unparsed` 的 19 条中，6 条是 `automation_policy` 事件
-（上游 UmamusumeAutoTrainer 只记录「选了第几个选项」，**不含任何奖励数值**），
-11 条是 Twinkle Legends 的 `getBuff()`（候补心得与概率取决于运行时 `buffGauge` /
-`buffList`，**不臆造概率**），其余 2 条为 Legend `getMastery()` / `deleteBuff()`。
-**LArc 与 UAF 两个剧本的奖励均已无 `unparsed`**；剩余项集中在日服已实装、
-国服未实装的 Twinkle Legends（P2）与上游本身无数值的策略记录，已在 `data_gap` 登记。
+`unparsed` 的 120 条按来源拆分：**国服 Wiki 详情页 101 条**、日服 umasim 13 条、
+国服自动化策略 6 条；国际服 8148 条奖励**无一 `unparsed`**。
+
+- **国服 101 条**：上游标注「調査中」的条目、只写了条件标签而没有效果内容的分支
+  （如 `成功时：、`、`大成功：`），以及没有数值的散文式效果
+  （「团队综合评级上升」「无法参加考试」「加入新成员」等）。
+  `DELTA_FIELDS` 无对应字段，**不臆造映射**，原文保留在 `raw_text`、
+  原因写在 `parse_note`。
+- **日服 13 条**：11 条是 Twinkle Legends 的 `getBuff()`（候补心得与概率取决于
+  运行时 `buffGauge` / `buffList`，**不臆造概率**），其余 2 条为 Legend
+  `getMastery()` / `deleteBuff()`。
+- **国服自动化 6 条**：`automation_policy` 事件，上游 UmamusumeAutoTrainer
+  只记录「选了第几个选项」，**不含任何奖励数值**。
+
+**LArc 与 UAF 两个剧本的奖励均已无 `unparsed`**；剩余项已在 `data_gap` 登记
+（国服侧为 P2「国服事件效果未能全部结构化」，日服侧集中在国服未实装的
+Twinkle Legends）。
 
 只构造或重算剧本状态、不产生育成马娘数值奖励的调用（`createLArcStatus()` /
 `MemberState()` / `LegendStatus()` / `UafStatus()` / UAF `calcLevelUp()`）
@@ -230,7 +248,8 @@ LArc `turnUpdate()` 与 UAF `applyUaf()` 的祭典结算，其源码中的确定
 `larc.is_sss_match_rate`、`uaf.festival_win_count`、`uaf.festival_bonus`）；
 随机区间按源码原样写入 `value_text`，**未做任何推断或概率臆造**。
 
-`partial` 的 2013 条中 1999 条来自国际服源，`parse_note` 逐条写明缺哪部分，主要是四类：
+`partial` 的 2275 条按来源拆：**国际服 1999 + 国服详情页 262 + 日服 14**。
+国际服那 1999 条的 `parse_note` 逐条写明缺哪部分，主要是四类：
 
 1. **`(random)` 前缀**——上游标注「该项为随机结果」但不给概率（1512 条技能提示因此
    既缺等级又缺概率）；
@@ -240,36 +259,44 @@ LArc `turnUpdate()` 与 UAF `applyUaf()` 的祭典结算，其源码中的确定
 
 以上都属于**上游信息不足**，不是解析失败；本库不补算、不臆造。
 
+国服详情页的 262 条中，**69 条 `raw_text='无效果'` 且 0 个 delta**——上游明确写了
+该分支无任何效果，这类是**真 0 收益**，与「收益未知」不同，消费方可直接按 0 计；
+其余是「团队综合评级上升」「根据选择产生衣装特有事件分歧」「※数值根据对战对手变化」
+等离线无法求值的写法。日服 14 条各含 1 个 `op='unknown'` 的 delta（见 4.3）。
+
 ### 4.3 `state_delta.op`
 
 | 取值 | 含义 | 当前数量 |
 | --- | --- | --- |
-| `add` | 增量（`value_num` 可正可负） | 20851 |
-| `set` | 绝对赋值（获得状态效果、习得技能、`outing_step` 设为 2 等） | 1538 |
+| `add` | 增量（`value_num` 可正可负） | 63492 |
+| `set` | 绝对赋值（获得状态效果、习得技能、`outing_step` 设为 2 等） | 4489 |
 | `unknown` | **无法确定运算**：上游是未求值的表达式，或数值本身缺失；原文保留在 `value_text` | 1607 |
 | `multiply` | 预留，当前无数据 | 0 |
 
-`op='unknown'` 的 1607 条中 **1512 条是 `field='skill_hint'` 且
-`value_text='等级未标注'`**（国际服只说「获得某技能提示」，不给等级），
-其余是日服 Kotlin 侧未展开的表达式（`MujintoActionParam(80)`、
-`addLowestDreamGauge()`、`updateFactor()`）与流程标记（`Event chain ended`、
-`Standard race rewards`、`Can start dating`）。
+`op='unknown'` 的 1607 条按来源与字段拆：
+
+- **国际服 1593 条**：其中 **1512 条是 `field='skill_hint'` 且 `value_text='等级未标注'`**
+  （上游只说「获得某技能提示」，不给等级）；另 81 条是 `field='unknown'` 的流程标记
+  （`Event chain ended` 44、`Standard race rewards` 25、`Can start dating` 11、其他 1）。
+- **日服 14 条**：Kotlin 侧未展开的表达式——`scenario_resource` 11 条
+  （`MujintoActionParam(80)` 6、`addLowestDreamGauge()` 5）与 `factor` 3 条
+  （`updateFactor()`）。
 
 ### 4.4 `state_delta.field` 词典
 
 | field | 含义 | 条数 |
 | --- | --- | --- |
-| `hp` / `max_hp` | 体力 / 体力上限 | 3969 / 123 |
-| `skill_pt` | 技能点 | 3318 |
-| `skill_hint` | 技能提示，`target` = 技能名或技能描述，`value_num` = 提示等级（等级未标注时 `op='unknown'`） | 2505 |
-| `relation` | 支援卡羁绊值变化，`target` = 角色/支援卡名 | 2124 |
-| `random_status` | 随机属性提升，`target` = 随机项数（属性本身不确定） | 2009 |
-| `motivation` | 心情（干劲） | 1739 |
-| `speed` / `stamina` / `power` / `guts` / `wisdom` | 五维属性 | 1356 / 1083 / 1330 / 1112 / 1025 |
-| `status_effect` | 状态效果（获得/消除），`value_text` 记效果名，`op='set'` | 1242 |
-| `unknown` | 上游字段无法映射到具体语义，原文与说明保留在 `value_text` / `note` | 461 |
-| `fan_count` | 粉丝数 | 233 |
-| `skill` | 习得技能，`value_text` 记技能名，`op='set'` | 154 |
+| `hp` / `max_hp` | 体力 / 体力上限 | 8075 / 226 |
+| `skill_pt` | 技能点 | 9946 |
+| `skill_hint` | 技能提示，`target` = 技能名或技能描述，`value_num` = 提示等级（等级未标注时 `op='unknown'`） | 4446 |
+| `relation` | 支援卡羁绊值变化，`target` = 角色/支援卡名 | 5249 |
+| `random_status` | 随机属性提升，`target` = 随机项数（属性本身不确定；85 条 `target IS NULL`） | 5488 |
+| `motivation` | 心情（干劲） | 4834 |
+| `speed` / `stamina` / `power` / `guts` / `wisdom` | 五维属性 | 5314 / 4707 / 5311 / 5012 / 4617 |
+| `status_effect` | 状态效果（获得/消除），**`target`** 记效果名，`op='set'` | 3901 |
+| `unknown` | 上游字段无法映射到具体语义，原因写在 `note`（116 条另有 `value_text`） | 1564 |
+| `fan_count` | 粉丝数 | 239 |
+| `skill` | 习得技能，**`target`** 记技能名，`op='set'` | 446 |
 | `scenario_resource` | **剧本特殊资源**（LArc 技能点、UAF 计量表、海外远征等），`target` 标注资源名 | 85 |
 | `outing_step` | 外出事件链推进到的步数，`target` = 同行角色 | 81 |
 | `refresh_turn` | 消除负面状态/回神 | 16 |
@@ -279,13 +306,19 @@ LArc `turnUpdate()` 与 UAF `applyUaf()` 的祭典结算，其源码中的确定
 | `factor` | 因子相关 | 3 |
 | `race_result` | 预留，当前无数据 | 0 |
 
-`field='unknown'` 的 461 条**不是解析失败**，而是上游字段本身无法归入上述任一语义，
-已逐条写明原因，例如：
+`field='unknown'` 的 1564 条**不是解析失败**，而是上游字段本身无法归入上述任一语义，
+`note` 已逐条写明原因。按来源拆：
 
-- `Last trained stat -5` → 「最近一次训练的项」，映射到任何具体五维都属臆造；
-- `Event chain ended`（44 条）→ 事件链结束标记，无数值；
-- `Standard race rewards`（25 条）→ 上游未展开比赛奖励数值；
-- `Can start dating`（11 条）→ 解锁约会（外出）事件链，属状态解锁而非数值变化。
+- **国服详情页 1103 条**（全部 `op='add'`）：其中 **770 条**是「之前训练对应的属性」
+  「当前训练」「上一次进行练习的属性」这类**指代最近一次训练项**的写法，
+  映射到任何具体五维都属臆造；其余是「技能点Pt」「干劲」「5种属性随机4种」等
+  `DELTA_FIELDS` 未收录的上游主体。
+- **国际服 461 条**：`Last trained stat`（360 条，同为「最近一次训练的项」）、
+  `Event chain ended`（44 条）→ 事件链结束标记，无数值；
+  `Standard race rewards`（25 条）→ 上游未展开比赛奖励数值；
+  `Can start dating`（11 条）→ 解锁约会（外出）事件链，属状态解锁而非数值变化；
+  其余 21 条是剧本目标赛事变更（`Takarazuka Kinen` / `Yasuda Kinen` 等，
+  库内无对应 `race` 行，未做 ID 关联）。
 
 消费方应**跳过** `field='unknown'` 的 delta（不要当作 0，也不要当作未知属性加到五维上）。
 
@@ -425,9 +458,13 @@ LArc `turnUpdate()` 与 UAF `applyUaf()` 的祭典结算，其源码中的确定
 8. **`scenario_constant` 计数口径**：`coverage_stat` 中
    `scenarios.<key>.scenario_constants` 只统计该剧本主来源（国服 UmaAi）的条数，
    日服补充的常量不计入。
-9. **国服事件没有选项与奖励**。17376 条国服 Wiki 事件只有 `story_id`、归属与简中标题
-   （上游只提供注册表）；带选项与 State Delta 的是国际服的 3829 条与日服的 129 条，
-   两侧**没有共享键**，不能按标题硬凑。
+9. **国服事件已带选项与奖励，但覆盖不全**。`模块:事件数据库` 只有归属注册表、
+   **没有任何效果字段**，逐选项效果来自正文事件详情页的 `{{事件}}` 模板：
+   17376 条国服 Wiki 事件中 **8881 条**已有 choice/reward/delta，其余 8495 条
+   仍只有 `story_id`、归属与简中标题（Wiki 未建详情页，`data_gap` P1）。
+   跨服仍**没有共享键**：详情页给出的 `story_id ↔ 日文标题 ↔ 简中标题`
+   （`name_entry(entity_type='event')`）只够与日服源对照，国际服事件以
+   「归属名 + 英文标题」索引，不能按标题硬凑。
 10. **`field='unknown'` 与 `op='unknown'` 的 delta 一律跳过**，不要当作 0 参与结算。
 11. **BWIKI 简中名不是 `name()` 的默认返回**。`UmaDataClient.CN_SOURCE_ORDER` 只含
     三个 UmaAi 分支，BWIKI 写法排在其后，需用 `names()` 取全部别名；

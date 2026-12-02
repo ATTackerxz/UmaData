@@ -203,11 +203,27 @@ class DatabaseTest(unittest.TestCase):
             self.assertTrue(row["resolution"], "每条冲突都要说明取舍")
             self.assertIn(biliwiki.SRC, row["values_json"])
 
-    def test_registry_events_carry_no_rewards(self):
-        # 国服 Wiki 只提供注册表与标题：不臆造选项与奖励
-        self.assertEqual(0, self.count(
+    def test_detail_page_choices_are_traced_and_unique(self):
+        # 注册表本身不含选项；选项与奖励来自事件详情页，逐条可溯源、不重复、不臆造
+        self.assertGreater(self.count(
             "SELECT COUNT(*) FROM event_choice ch JOIN event e ON e.event_id=ch.event_id "
-            "WHERE e.source_key=?", (biliwiki.SRC,)))
+            "WHERE e.source_key=?", (biliwiki.SRC,)), 0,
+            "事件详情页已接入：国服事件应带逐选项数据")
+        self.assertEqual(0, self.count(
+            "SELECT COUNT(*) FROM (SELECT ch.event_id, ch.choice_index FROM event_choice ch "
+            "JOIN event e ON e.event_id=ch.event_id WHERE e.source_key=? "
+            "GROUP BY 1, 2 HAVING COUNT(*) > 1)", (biliwiki.SRC,)),
+            "同一事件的选项序号不得重复")
+        self.assertEqual(0, self.count(
+            "SELECT COUNT(*) FROM event_reward rw JOIN event_choice ch "
+            "ON ch.choice_id=rw.choice_id JOIN event e ON e.event_id=ch.event_id "
+            "WHERE e.source_key=? AND (rw.raw_locator IS NULL "
+            "OR rw.raw_locator NOT LIKE 'biligame-wiki/event_pages/%')", (biliwiki.SRC,)),
+            "国服奖励必须溯源到事件详情页 chunk")
+        self.assertEqual(0, self.count(
+            "SELECT COUNT(*) FROM event_choice ch WHERE ch.source_key=? AND NOT EXISTS "
+            "(SELECT 1 FROM event_reward rw WHERE rw.choice_id=ch.choice_id)",
+            (biliwiki.SRC,)), "每个选项都要有效果行，未识别的也要留 unparsed 记录")
 
     def test_every_event_is_traced_to_a_raw_file(self):
         self.assertEqual(0, self.count(

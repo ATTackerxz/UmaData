@@ -27,18 +27,18 @@
 | 表 | 行数 | 用途 |
 | --- | --- | --- |
 | `source` | 7 | 数据源清单：upstream_url、branch、commit_sha、version_tag、license、license_notes、server、data_version、fetched_at、notes(JSON) |
-| `raw_file` | 166 | 每个原始文件的 rel_path、**sha256**、bytes、探测到的 encoding |
+| `raw_file` | 175 | 每个原始文件的 rel_path、**sha256**、bytes、探测到的 encoding |
 | `import_run` | 1 | 每次构建一行：started_at / finished_at / script / args_json / status / message |
-| `row_provenance` | 37552 | 行级溯源，含 **cross_validated** 标记（9215 行为 1） |
-| `data_conflict` | 591 | 跨源数值冲突：entity_type、entity_id、field、values_json（各源原值）、severity(error/warn/info)、**resolution**、note |
-| `data_gap` | 14 | 已知缺口：priority(P0/P1/P2)、area、description、reason、suggested_source |
-| `coverage_stat` | 426 | 全部统计指标（扁平 `stat_key` → `value` / `value_text` / `detail_json`），报告脚本只读此表即可复述结论 |
+| `row_provenance` | 46383 | 行级溯源，含 **cross_validated** 标记（9215 行为 1） |
+| `data_conflict` | 766 | 跨源数值冲突：entity_type、entity_id、field、values_json（各源原值）、severity(error/warn/info)、**resolution**、note |
+| `data_gap` | 15 | 已知缺口：priority(P0/P1/P2)、area、description、reason、suggested_source |
+| `coverage_stat` | 429 | 全部统计指标（扁平 `stat_key` → `value` / `value_text` / `detail_json`），报告脚本只读此表即可复述结论 |
 
 ### 2. 名称与 ID 映射（2）
 
 | 表 | 行数 | 用途 |
 | --- | --- | --- |
-| `name_entry` | 8918 | 多语言名称。`lang` 保留上游标注（zh-CN/ja/en），**`script` 是本库判定的真实书写系统**（zh-Hans/ja/latin）。唯一键 `(entity_type, entity_id, lang, name, source_key)` |
+| `name_entry` | 17764 | 多语言名称。`lang` 保留上游标注（zh-CN/ja/en），**`script` 是本库判定的真实书写系统**（zh-Hans/ja/latin）。唯一键 `(entity_type, entity_id, lang, name, source_key)` |
 | `id_mapping` | 19234 | 跨服 ID 映射：entity_type、cn_id、jp_id、global_id、confidence(high/medium)、method、note |
 
 `id_mapping` 当前构成：
@@ -127,9 +127,9 @@ mecha 16 条）。⚠️ `coverage_stat` 中 `scenarios.<key>.scenario_constants
 
 ```
 event (21340)
-  └─ event_choice (7351)           -- 多选项；可带 condition_json 与 probability
-       └─ event_reward (8357)      -- kind: deterministic / random / conditional
-            └─ state_delta (23996) -- field / op / value_num / value_text / target / note
+  └─ event_choice (22792)          -- 多选项；可带 condition_json 与 probability
+       └─ event_reward (26405)     -- kind: deterministic / random / conditional
+            └─ state_delta (69588) -- field / op / value_num / value_text / target / note
 ```
 
 | 表 | 关键列 |
@@ -161,8 +161,21 @@ event (21340)
 按来源拆分：国服 Wiki 17376（`character` / `support_card` / `random_common`）、
 国际服 3829（`character` / `support_card` / `support_card_chain` / `scenario_fixed`）、
 日服 umasim 129（友人事件与剧本事件）、国服自动化策略 6。
-⚠️ 国服 Wiki 只提供**事件注册表**，其 17376 条事件没有 `event_choice` /
-`event_reward`；带选项与 State Delta 的是国际服与日服两源（`data_gap` P0）。
+
+国服 Wiki 的事件行由两个导入器分工写入，**都是同一批 `event` 行**（详情页不新建事件）：
+
+- `umadata/ingest/biliwiki.py` — `模块:事件数据库` 注册表，给出真实 `story_id`、
+  四类归属、`category` 与简中标题（`event.raw_locator` 指向 `modules/event_db*.lua`）。
+- `umadata/ingest/biliwiki_events.py` — 正文事件详情页的 `{{事件}}` 模板，给出
+  逐选项文本与效果（`event_reward.raw_locator` 指向 `event_pages/chunk_*.json`）。
+  当前 17376 行中 **8881 行**带选项与 State Delta；其余 8495 行是 Wiki 尚未建
+  详情页的事件（`data_gap` P1「国服事件详情页覆盖不全」）。
+  同一 `story_id` 会按「事件 × 归属」展开成多行，选项对**每一行都写一份**，
+  使下游无论按角色、育成卡还是支援卡取事件都能拿到完整效果。
+
+⚠️ 跨服事件对齐仍是 P0：详情页给出的 `story_id ↔ 日文标题 ↔ 简中标题`
+（`name_entry(entity_type='event')`）是目前唯一可靠的桥，
+国际服上游不含任何游戏内 ID，故不做臆测匹配。
 
 ### 9. 状态效果、因子与文档（4）
 

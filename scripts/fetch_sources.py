@@ -186,6 +186,16 @@ SOURCES = [
             {"title": "模块:技能数据库内容2", "out": "modules/skill_data2.lua"},
             {"title": "模块:简中数据库内容", "out": "modules/common_text_zh_hans.lua"},
         ],
+        # 事件详情页（正文命名空间）：{{事件}} 模板逐页给出 story_id、日文标题、
+        # 简中标题、逐选项文本与逐选项效果文本。这些内容不在任何 模块: 数据页里，
+        # 模块:事件数据库 只有 single_mode_story_data 归属注册表，没有任何效果字段。
+        "event_pages": {
+            "template": "模块:事件查询",
+            "namespace": 0,
+            "out_dir": "event_pages",
+            "batch_titles": 50,
+            "chunk_size": 1000,
+        },
     },
     {
         "key": "uma-android-automation",
@@ -381,6 +391,155 @@ def fetch_wiki_pages(src: dict, network: bool, fetched_at: str,
     return info
 
 
+def list_wiki_event_pages(src: dict, cfg: dict, headers: dict,
+                          limit: int | None = None) -> list[str]:
+    """列出引用事件查询模板的正文页标题，只保留 ``<归属>/<事件名>`` 形式。
+
+    ``模块:事件查询`` 被每个事件详情页 transclude，因此它的 embeddedin 列表
+    就是事件页全集。标题里 ``/`` 前一段是归属（角色/支援卡简中名），
+    后一段是事件名（多为日文原文）。
+    """
+    titles: list[str] = []
+    cont: dict = {}
+    delay = src.get("delay_seconds", 1.0)
+    while True:
+        params = {
+            "action": "query", "list": "embeddedin",
+            "eititle": cfg["template"],
+            "einamespace": str(cfg.get("namespace", 0)),
+            "eilimit": "500", "format": "json",
+        }
+        params.update(cont)
+        payload = http_post_json(src["api_url"], params, headers)
+        titles.extend(item["title"]
+                      for item in payload.get("query", {}).get("embeddedin", []))
+        cont = payload.get("continue", {})
+        if not cont or (limit and len(titles) >= limit):
+            break
+        time.sleep(delay)
+    unique = sorted({t for t in titles if "/" in t})
+    return unique[:limit] if limit else unique
+
+
+def fetch_wiki_event_pages(src: dict, cfg: dict, network: bool, fetched_at: str,
+                           manifest: dict, limit: int | None = None) -> dict:
+    """抓取国服 Wiki 事件详情页的 wikitext，合并成少量 JSON 块写入 raw/。
+
+    与 ``fetch_wiki_pages`` 分开的原因：事件页在**正文命名空间**且数量在数千级，
+    逐页抓取太慢、逐页落盘会把 raw/ 碎片化。这里用 ``embeddedin`` 批量取标题、
+    ``titles=A|B|...`` 批量取正文（每批 50 个），再按标题排序合并成 chunk 文件，
+    使同一份上游状态永远产出同一份字节（构建可离线复现）。
+
+    ``network=False`` 时沿用 raw/ 中已有的 chunk 文件重新登记清单，
+    因此 ``build_db.py`` 始终不需要联网。
+    """
+    rel_dir = src["out_dir"] + "/" + cfg["out_dir"]
+    abs_dir = os.path.join(RAW_DIR, rel_dir.replace("/", os.sep))
+    info_path = os.path.join(abs_dir, "_fetch_info.json")
+    summary: dict = {}
+    if os.path.isfile(info_path):
+        with open(info_path, encoding="utf-8-sig") as fp:
+            summary = json.load(fp)
+
+    if not network:
+        chunks = []
+        if os.path.isdir(abs_dir):
+            chunks = sorted(name for name in os.listdir(abs_dir)
+                            if name.startswith("chunk_") and name.endswith(".json"))
+        for name in chunks:
+            data = read_cached(rel_dir, name)
+            if data is not None:
+                write_raw(rel_dir, name, data, manifest, src["key"], fetched_at)
+        summary["chunks"] = chunks
+        return summary
+
+    headers = {"User-Agent": BROWSER_UA, "Accept": "application/json",
+               "Referer": src["upstream"]}
+    titles = list_wiki_event_pages(src, cfg, headers, limit)
+    print(f"  [{src['key']}] 事件详情页候选 {len(titles)} 个")
+    delay = src.get("delay_seconds", 1.0)
+    batch_size = max(1, int(cfg.get("batch_titles", 50)))
+    records: list[dict] = []
+    missing: list[str] = []
+    for start in range(0, len(titles), batch_size):
+        part = titles[start:start + batch_size]
+        payload = http_post_json(src["api_url"], {
+            "action": "query", "prop": "revisions", "titles": "|".join(part),
+            "rvprop": "content|ids|timestamp", "rvslots": "main",
+            "format": "json",
+        }, headers)
+        query = payload.get("query", {})
+        alias = {n["from"]: n["to"] for n in query.get("normalized", [])}
+        by_title: dict[str, dict] = {}
+        for page in (query.get("pages") or {}).values():
+            if "title" not in page or page.get("missing") is not None:
+                continue
+            rev = (page.get("revisions") or [{}])[0]
+            slots = rev.get("slots", {}).get("main", {}) or {}
+            by_title[page["title"]] = {
+                "title": page["title"], "pageid": page.get("pageid"),
+                "revid": rev.get("revid"), "timestamp": rev.get("timestamp"),
+                "wikitext": slots.get("*") or rev.get("*") or "",
+            }
+        for title in part:
+            rec = by_title.get(alias.get(title, title)) or by_title.get(title)
+            if rec is None:
+                missing.append(title)
+            else:
+                records.append(rec)
+        done = min(start + batch_size, len(titles))
+        if done % 1000 < batch_size or done == len(titles):
+            print(f"    事件页 {done}/{len(titles)}")
+        if start + batch_size < len(titles):
+            time.sleep(delay)
+
+    records.sort(key=lambda r: r["title"])
+    chunk_size = max(1, int(cfg.get("chunk_size", 1000)))
+    chunks: list[str] = []
+    for index in range(0, len(records), chunk_size):
+        name = "chunk_%03d.json" % (index // chunk_size)
+        data = json.dumps({"pages": records[index:index + chunk_size]},
+                          ensure_ascii=False, sort_keys=True).encode("utf-8")
+        write_raw(rel_dir, name, data, manifest, src["key"], fetched_at)
+        chunks.append(name)
+
+    # 上游页面数减少时会留下多余的旧 chunk，必须清掉，否则离线重建会读到过期数据
+    if os.path.isdir(abs_dir):
+        keep = set(chunks)
+        base = os.path.abspath(abs_dir) + os.sep
+        for name in sorted(os.listdir(abs_dir)):
+            if not (name.startswith("chunk_") and name.endswith(".json")):
+                continue
+            if name in keep:
+                continue
+            stale = os.path.abspath(os.path.join(abs_dir, name))
+            if stale.startswith(base):
+                os.remove(stale)
+                print(f"    移除过期块 {name}")
+
+    summary = {
+        "template": cfg["template"],
+        "generated_at": fetched_at,
+        "candidate_titles": len(titles),
+        "fetched_pages": len(records),
+        "missing_pages": len(missing),
+        "chunk_count": len(chunks),
+        "chunk_size": chunk_size,
+        "max_revid": max((r["revid"] or 0) for r in records) if records else None,
+        "max_timestamp": (max((r["timestamp"] or "") for r in records)
+                          if records else None),
+        "chunks": chunks,
+    }
+    if missing:
+        summary["missing_sample"] = missing[:10]
+    os.makedirs(abs_dir, exist_ok=True)
+    with open(info_path, "w", encoding="utf-8") as fp:
+        json.dump(summary, fp, ensure_ascii=False, indent=1, sort_keys=True)
+    print(f"  [{src['key']}] 事件详情页 {len(records)} 页 -> {len(chunks)} 个块 "
+          f"max_revid={summary['max_revid']}")
+    return summary
+
+
 def fetch_github_files(src: dict, network: bool, fetched_at: str,
                        manifest: dict) -> None:
     """按固定 commit 抓取 GitHub 原始文件，保留上游目录结构。"""
@@ -399,10 +558,12 @@ def fetch_github_files(src: dict, network: bool, fetched_at: str,
 
 
 def fetch_online_source(src: dict, network: bool, fetched_at: str,
-                        manifest: dict) -> dict:
+                        manifest: dict, refresh_event_pages: bool = False,
+                        event_pages_limit: int | None = None) -> dict:
     """处理联网数据源，返回写入 manifest["sources"] 的条目。"""
     entry = {k: v for k, v in src.items()
-             if k not in ("pages", "files", "api_url", "base_url", "delay_seconds")}
+             if k not in ("pages", "files", "api_url", "base_url",
+                          "delay_seconds", "event_pages")}
     entry["include_patterns"] = ([p["out"] for p in src.get("pages", [])]
                                  + list(src.get("files", [])))
     if src["kind"] == "mediawiki-data":
@@ -413,6 +574,17 @@ def fetch_online_source(src: dict, network: bool, fetched_at: str,
                 max(v["timestamp"] or "" for v in info.values())[:10])
             entry["revision_ids"] = {k: v["revid"] for k, v in sorted(info.items())}
             entry["data_version"] = max(v["timestamp"] or "" for v in info.values())
+        cfg = src.get("event_pages")
+        if cfg:
+            pages = fetch_wiki_event_pages(
+                src, cfg, network or refresh_event_pages, fetched_at, manifest,
+                limit=event_pages_limit)
+            chunks = list(pages.get("chunks") or [])
+            if chunks:
+                entry["include_patterns"] = list(entry["include_patterns"]) + [
+                    cfg["out_dir"] + "/" + name for name in chunks]
+                entry["event_pages"] = {k: v for k, v in pages.items()
+                                        if k != "chunks"}
     else:
         fetch_github_files(src, network, fetched_at, manifest)
         version_file = os.path.join(RAW_DIR, src["out_dir"],
@@ -471,7 +643,9 @@ def iter_members(src: dict, archive_bytes: bytes | None, mirror: str):
 
 
 def fetch(backend: str, mirror: str, allow_network: bool,
-          refresh_online: bool = False, prior: dict | None = None) -> dict:
+          refresh_online: bool = False, prior: dict | None = None,
+          refresh_event_pages: bool = False,
+          event_pages_limit: int | None = None) -> dict:
     os.makedirs(RAW_DIR, exist_ok=True)
     fetched_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     manifest = {
@@ -505,7 +679,9 @@ def fetch(backend: str, mirror: str, allow_network: bool,
         if online:
             manifest["sources"].append(fetch_online_source(
                 src, refresh_online or (backend == "http" and allow_network),
-                fetched_at, manifest))
+                fetched_at, manifest,
+                refresh_event_pages=refresh_event_pages,
+                event_pages_limit=event_pages_limit))
             continue
         entry = {k: v for k, v in src.items()
                  if k not in ("includes", "local_archive", "local_dir", "strip_prefix")}
@@ -566,6 +742,10 @@ def main(argv=None) -> int:
                     help="backend=http 时允许联网下载")
     ap.add_argument("--refresh-online", action="store_true",
                     help="只联网刷新 mediawiki/github 数据源，其余源沿用既有清单")
+    ap.add_argument("--refresh-event-pages", action="store_true",
+                    help="只联网刷新国服 Wiki 事件详情页，其余数据沿用 raw/ 缓存")
+    ap.add_argument("--event-pages-limit", type=int, default=None,
+                    help="调试用：只抓取前 N 个事件详情页")
     args = ap.parse_args(argv)
 
     prior = None
@@ -578,7 +758,9 @@ def main(argv=None) -> int:
             return 2
 
     manifest = fetch(args.backend, args.mirror, args.allow_network,
-                     refresh_online=args.refresh_online, prior=prior)
+                     refresh_online=args.refresh_online, prior=prior,
+                     refresh_event_pages=args.refresh_event_pages,
+                     event_pages_limit=args.event_pages_limit)
     with open(MANIFEST_PATH, "w", encoding="utf-8") as fp:
         json.dump(manifest, fp, ensure_ascii=False, indent=2)
     total = len(manifest["files"])

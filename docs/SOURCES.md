@@ -1,7 +1,7 @@
 # 数据源审计与复用条件
 
 本文记录 UmaData 每个数据源的**真实内容、许可证、复用条件与风险**。
-机器可读的完整清单（166 个文件的 sha256、字节数、编码）由构建自动生成，见
+机器可读的完整清单（175 个文件的 sha256、字节数、编码）由构建自动生成，见
 `reports/SOURCES.md` 与 `reports/SOURCES.json`；库内对应 `source` / `raw_file` 两张表。
 
 ## 1. 采集方式与合规声明
@@ -15,6 +15,13 @@
 - **在线源**（国服 Bilibili Wiki / 国际服 uma-android-automation）：
   `--refresh-online` 联网抓取；**不加该参数时复用 `raw/` 下已缓存的文件**，
   因此 `build_db.py` 始终可离线复现。
+  - 国服 Wiki 另有一条**事件详情页**通道（`--refresh-event-pages`，
+    可用 `--event-pages-limit` 限量试抓）：先用 `list=embeddedin` 枚举引用
+    `模块:事件查询` 的正文页标题，再用 `titles=A|B|…` 每批 50 页取 wikitext，
+    按标题排序后合并成 `raw/biligame-wiki/event_pages/chunk_*.json`
+    （当前 8733 页 / 9 个块）。排序 + 合并使同一份上游状态永远产出同一份字节，
+    因此这条通道同样离线可复现；上游页数减少时会清掉多余的旧块，
+    避免离线重建读到过期数据。
 - 在线抓取只用标准库 `urllib`（尊重 `HTTPS_PROXY`），并做了限速：
   Wiki 每页间隔 1.0s，GitHub 每个文件间隔 0.5s。本环境实测
   `github.com` / `raw.githubusercontent.com` 需经本机 HTTP 代理
@@ -22,7 +29,9 @@
   `wiki.biligame.com` 与 `pypi.org` 可直连。
 - 抓取结果逐文件记录 sha256 与 `fetched_at`；Wiki 侧另存
   `raw/biligame-wiki/_fetch_info.json`（每页 `revid` + 时间戳），
-  使离线重建也能复述数据版本（写入 `source.version_tag`）。
+  使离线重建也能复述数据版本（写入 `source.version_tag`）；事件详情页另存
+  `raw/biligame-wiki/event_pages/_fetch_info.json`（页数、`max_revid`、
+  `max_timestamp` 与块清单）。
 - 采集时按 `include_patterns` 白名单只取数据相关文件，并记录归档 sha256：
   - `umasim-full.zip` → `9b6731cdb7567bfb6172aac5dafaf3cebe4586f1dcadd1cc2ed344e2f4955a7d`
   - `UmamusumeAutoTrainer-full.zip` → `d746322ee5a741cb6f2d11e498a4ee6b83bb36af92b6e336205910fd90bca27c`
@@ -123,18 +132,18 @@
 如不可用，可退化为仅保留日文名 + 由国服 Wiki 补齐译名（见第 3 节）。
 该来源在 `source.license` 中如实记为 `unspecified`，未做任何美化。
 
-### 2.4 国服 Bilibili Wiki（wiki.biligame.com/umamusume）— 国服事件注册表与简中名
+### 2.4 国服 Bilibili Wiki（wiki.biligame.com/umamusume）— 国服事件注册表、事件详情页与简中名
 
 | 项目 | 内容 |
 | --- | --- |
 | 上游 | https://wiki.biligame.com/umamusume/ |
-| 抓取方式 | MediaWiki API `action=query&prop=revisions&rvslots=main`（取 wikitext 原文） |
-| 数据版本 | `revid-159574@2026-11-30`（逐页 revid 见 `raw/biligame-wiki/_fetch_info.json`） |
+| 抓取方式 | MediaWiki API `action=query&prop=revisions&rvslots=main`（取 wikitext 原文）；事件详情页另用 `list=embeddedin` 枚举正文页后批量取正文 |
+| 数据版本 | `模块:` 数据页 `revid-159574@2026-11-30`（逐页 revid 见 `raw/biligame-wiki/_fetch_info.json`）；事件详情页 `max_revid=147435`、最新页时间戳 `2026-11-09`（见 `raw/biligame-wiki/event_pages/_fetch_info.json`） |
 | 许可证 | **unspecified**（BWIKI 未通过 API 暴露 `siteinfo.rightsinfo`，实测返回为空） |
 | 服务器 | cn（国服） |
-| 抓取文件数 | 8（全部为 `模块:` 命名空间下的 Lua 数据模块） |
+| 抓取文件数 | 17（8 个 `模块:` 命名空间下的 Lua 数据模块 + 9 个事件详情页 JSON 块） |
 
-**实际抓取内容**（`raw/biligame-wiki/modules/`）：
+**实际抓取内容**（`raw/biligame-wiki/modules/` 与 `raw/biligame-wiki/event_pages/`）：
 
 | 文件 | Wiki 页面 | 在库中的用途 |
 | --- | --- | --- |
@@ -144,15 +153,45 @@
 | `skill_zh_hans.lua` | 模块:技能简中数据库内容 | 技能简中名 1229 条 |
 | `skill_data.lua` / `skill_data2.lua` | 模块:技能数据库内容 / 2 | **已下载，但当前无任何导入器消费**；不含 `cost` 字段，无法用于 `sp_cost` 交叉验证（详见 §3.4） |
 | `common_text_zh_hans.lua` | 模块:简中数据库内容 | 角色（`text_data_6`）与支援卡（`text_data_75`）简中名，用于归属名交叉验证 |
+| `event_pages/chunk_000..008.json` | 8733 个正文事件页（标题形如 `<归属>/<事件名>`） | 每页一个 `{{事件}}` 模板：真实 `story_id`、`事件名`（日文标题）、`中文名`（简中标题）、最多 8 组「选项 + 选项中文 + 效果 + 效果中文」，以及事件类型/关联技能/关联比赛等附加字段 |
 
 **在库中的角色**：国服事件的**权威注册表**——真实 `story_id`、归属关系与简中标题，
-并补齐技能简中名。导入器 `umadata/ingest/biliwiki.py`。
+并补齐技能简中名（导入器 `umadata/ingest/biliwiki.py`）。
+
+事件详情页则补上**逐选项的文本与效果**：`umadata/ingest/biliwiki_events.py` 把
+`{{事件}}` 模板解析进既有的 `event_choice` / `event_reward` / `state_delta`
+（**不新增表、不改 DDL**），选项只挂到注册表已展开的 `event` 行上，**不新建事件**。
+效果文本按 `<br>` / `<hr>` 拆行，条件标签（`成功时：`、`G1：`、`共通：`、`op以下：` 等，
+白名单由 8733 页语料实证得出）把同一选项切成若干结果分支，分支内每个原子写一条
+`state_delta`；简中效果文本是入库口径（`server='cn'`），缺失时回退日文并在
+`parse_note` 标明，两侧数值不一致时**不互相覆盖**、登记 `data_conflict`（当前 164 处）。
+
+当前 8733 页中 **8708 个 `story_id`** 成功挂载，产出 15441 选项 / 18048 奖励 /
+45592 条 delta，`unparsed` 101 条（0.45%，原文全部保留在 `raw_text`）。
+未能挂载的 10 页中 6 页缺 `ID`、4 页 `ID` 不在注册表中；3 页的 `ID` 填的是
+`short_story_id`，按注册表**一对一**映射后挂载（一对多的别名不猜测），
+并在 `event.description` 留痕；15 个 `story_id` 被多页共用，选项只取权威页
+（`ID` 直接等于 `story_id` 的一页，其次选项更多者，最后按页名排序保证可复现），
+其余页的日文标题作为 `name_entry` 别名保留，并登记
+`data_conflict(field='event_pages')`。
 
 **复用条件与风险**：⚠️ **许可证未明示**。本库只提取其中的**游戏数据事实**
-（ID、名称、归属关系），不复制 Wiki 的说明性正文，也不对外二次分发页面内容；
-逐页记录 `revid` 与抓取时间以便溯源。`source.license` 如实记为 `unspecified`，
-判定依据写在 `source.license_notes`。这些译名能否用于对外分发的正式产物，
-**建议由用户确认**。
+（ID、名称、归属关系、逐选项效果数值），不复制 Wiki 的说明性正文，
+也不对外二次分发页面内容；逐页记录 `revid` 与抓取时间以便溯源。
+`source.license` 如实记为 `unspecified`，判定依据写在 `source.license_notes`。
+这些译名能否用于对外分发的正式产物，**建议由用户确认**。
+
+⚠️ **事件详情页与 `模块:` 数据页的合规差别**：`模块:` 页是纯数据表，
+而事件详情页抓的是**正文命名空间的 wikitext**，其中含 Wiki 编辑者撰写的说明性文字
+（`※` 脚注、「剧本 → NPC」枚举、事件说明等）。因此：
+
+- 这些 wikitext 只作为**私有构建输入**留在 `raw/biligame-wiki/event_pages/`
+  （本仓库为私有仓库），**不对外二次分发**；
+- 入库时只保留结构化后的效果数值与必要的留档说明：脚注与 NPC 枚举进
+  `event_reward.parse_note`，效果原文进 `event_reward.raw_text`，
+  页面级附加字段合并进 `event.description`；
+- 若后续要对外分发 `UmaData.db`，应先确认 BWIKI 正文内容的授权口径，
+  或改为只分发结构化数值、剔除 `raw_text` / `parse_note` 中的说明性原文。
 
 ### 2.5 uma-android-automation（steve1316）— 国际服事件选项与奖励
 
@@ -188,7 +227,7 @@
 
 | source_key | server | 文件数 | `row_provenance` 行数 |
 | --- | --- | --- | --- |
-| `biligame-wiki` | cn | 8 | 18605 |
+| `biligame-wiki` | cn | 17 | 27436 |
 | `umasim` | jp | 75 | 6159 |
 | `uma-android-automation` | global | 7 | 4472 |
 | `umaai-master` | cn | 19 | 2944 |
@@ -202,23 +241,44 @@
 
 以下缺口已登记到 `data_gap`，**未用任何猜测数据填充**。
 
-### 3.1 国服事件的逐选项效果数值（P0）
+### 3.1 国服事件的逐选项效果数值（原 P0，本轮已补齐主体）
 
-国服 Wiki 的 `模块:事件数据库` 只提供 `single_mode_story_data` **注册表**
-（`story_id`、四类归属 ID、触发条件），选项文本与效果数值**没有按 `story_id` 结构化对齐**。
-因此库内 17376 条国服事件只有归属与简中标题，**没有 `event_choice` / `event_reward`**；
-选项与奖励目前由国际服源（§2.5）提供，两侧无法逐条对应。
+**这也是「为什么 bwiki 拿不到事件效果」的答案**：`模块:事件数据库` 导出的
+`single_mode_story_data` 只有 `story_id` / `short_story_id` / 四类归属 ID 共六个字段，
+**没有任何效果字段**；`模块:事件查询` 是 Wiki 前端代码，也只用到「归属类型」与「标题」。
+国服的逐选项效果根本不在数据模块里，而是写在**正文命名空间**的事件详情页
+（每页一个 `{{事件}}` 模板）中——只抓 `模块:` 页自然拿不到效果。
 
-补齐路径：国服游戏内文本表（`story_id` → 选项/效果），或国服 Wiki 事件详情页逐页抓取。
+本轮已按 §2.4 的新通道抓取并解析入库：17376 行国服事件中 **8881 行已有
+`event_choice` / `event_reward` / `state_delta`**，该 P0 缺口已消除。
+剩余部分降级为两条**按库重算**的缺口（数字随每次构建更新，见 `data_gap`）：
 
-### 3.2 跨服事件对齐（P0）
+- **P1「国服事件详情页覆盖不全」**：注册表 17376 行中 8495 行没有对应详情页。
+  详情页按「正文页引用 `模块:事件查询`」枚举，Wiki 只为其中一部分 `story_id`
+  建了页面；这属上游覆盖问题，不做臆造补齐。
+- **P2「国服事件效果未能全部结构化」**：18048 条国服奖励中 101 条 `unparsed`、
+  262 条 `partial`，原文保留在 `raw_text`，多为没有数值的散文式效果
+  （「团队综合评级上升」「无法参加比赛」）与上游标注「調査中」的条目。
+  另有 1103 条 delta 记为 `field='unknown'`（如「之前训练对应属性+10」），
+  `DELTA_FIELDS` 无对应字段，**保留原文与数值、不臆造映射**。
 
-`steve1316/uma-android-automation` 以「归属名 + 英文标题」索引事件，**不含任何游戏内 ID**。
-英文标题与国服简中标题之间不存在可靠的一对一对照，故**未建立 `event` 级跨服 `id_mapping`**。
-`id_mapping` 中的 16916 条 event 映射是「国服 `story_id` → `cn_id`」的稳定键登记，
-不是跨服对照表。
+### 3.2 跨服事件对齐（P0，国服侧的桥已建成）
 
-补齐路径：上游抓取器扩展出国际服 `story_id`，或人工双语标题对照表。
+**能否把不同服务器的事件关联起来**：国服 ↔ 日服**已经能**，国服 ↔ 国际服**还不能**。
+
+- **已建成的桥**：事件详情页同时给出 `ID`（真实 `story_id`）、`事件名`（日文标题）
+  与 `中文名`（简中标题）。日文标题写入 `name_entry(entity_type='event', lang='ja')`，
+  简中标题由 `模块:事件简中数据库内容` 写进 `event.title`，因此同一 `story_id`
+  下并存两种语言的标题（当前 8723 条日文标题，其中 7033 个 `story_id`
+  同时有简中标题）。日服源（umasim）以「类别 + 日文角色名」索引事件，
+  可经这座桥与国服 `story_id` 对照。
+- **仍然缺失的一侧**：`steve1316/uma-android-automation` 以「归属名 + 英文标题」
+  索引事件，**不含任何游戏内 ID**；英文标题与日文/简中标题之间不存在可靠的
+  一对一对照，故**未建立 `event` 级跨服 `id_mapping`**，也不做臆测匹配。
+  `id_mapping` 中的 16916 条 event 映射是「国服 `story_id` → `cn_id`」的稳定键登记，
+  不是跨服对照表。
+
+补齐路径：上游抓取器扩展出国际服 `story_id`，或官方/人工三语标题对照表。
 
 ### 3.3 国际服支援卡事件缺 `card_id`（P1）
 
@@ -244,7 +304,9 @@
   与 `sp_cost` 在 1853 条可比样本中 **0 条相等**），因此仍按「不臆造」留空，
   这 60 个技能的简中名也一并不入库。
 - 国服事件简中标题仍有 **5881/17376** 行缺失，保留 `title=NULL`，
-  不用日文或英文标题顶替（P2）。
+  不用日文或英文标题顶替（P2）。详情页的 `中文名` 字段绝大多数为空
+  （8733 页只写出 123 条简中标题名），且仅在注册表没给标题时才补写，
+  **绝不覆盖既有简中标题**。
 - 赛事仍缺真实游戏内 ID（`race_uid` 为合成键），支援卡缺 1~50 级逐等级效果，
   技能缺提示折扣规则与完整前置树（P1）。
 
@@ -280,12 +342,12 @@ umasim 采用 **AGPL-3.0-or-later**，其 `data/*_memo.md` 是 16 份日文剧�
 每条入库数据都可回溯到「哪个来源、哪个文件、哪一行」：
 
 - `source` — 7 个来源的 upstream URL、分支、commit、tag、许可证、服务器、数据版本、获取时间
-- `raw_file` — 166 个原始文件的 `rel_path`、`sha256`、`bytes`、探测到的 `encoding`
-- `row_provenance` — 37552 行数据级溯源：`(table_name, row_key, source_key)` 为主键，
+- `raw_file` — 175 个原始文件的 `rel_path`、`sha256`、`bytes`、探测到的 `encoding`
+- `row_provenance` — 46383 行数据级溯源：`(table_name, row_key, source_key)` 为主键，
   附 `raw_file_id`、`raw_locator`（如 `umasim/data/chara.txt#L354`）、`server`、
   `cross_validated`
 - `scripts/validate_db.py` — 每次校验都重算 `raw/` 全部文件的 sha256 并与库内比对，
-  当前 **166/166 一致**，可及时发现上游快照漂移
+  当前 **175/175 一致**，可及时发现上游快照漂移
 
 ## 6. 交叉验证覆盖
 
@@ -300,7 +362,8 @@ umasim 采用 **AGPL-3.0-or-later**，其 `data/*_memo.md` 是 16 份日文剧�
 | 简中名（BWIKI vs UmaAi/UAT） | 两侧都有名的实体 | — | **323**（角色 23 / 支援卡 300） | 两套写法并存于 `name_entry`，按 `source_key` 区分；例如 `[特雷森学园]特别周` vs `[根]特别周`、`目白莱恩` vs `目白赖恩` |
 | 国际服事件角色归属 | 72 个角色 | 72 | 0 | 经 slug → `name_entry(lang='en')` → `chara_id` 全部解析成功 |
 
-数据级交叉验证标记：`row_provenance.cross_validated=1` 共 **9215 / 37552 行（24.54%）**。
-占比下降是**分母扩大**导致的：本轮新增的 23077 行溯源来自国服 Wiki 事件注册表与
-国际服事件（两者都是单源独有数据，没有可对比的第二来源），属**无法交叉验证**
+数据级交叉验证标记：`row_provenance.cross_validated=1` 共 **9215 / 46383 行（19.87%）**。
+占比下降是**分母扩大**导致的：本轮新增的 8831 行溯源来自国服事件详情页写入的标题桥
+（`name_entry(entity_type='event')`），上一轮新增的 23077 行来自国服 Wiki 事件注册表
+与国际服事件——这些都是单源独有数据，没有可对比的第二来源，属**无法交叉验证**
 而非未验证；原有 14475 行的交叉验证标记与结论完全未变。

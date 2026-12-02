@@ -44,6 +44,7 @@ def register(conn: sqlite3.Connection, manifest: dict | None = None) -> tuple[in
                 "archive_sha256": src.get("local_archive_sha256") or src.get("downloaded_sha256"),
                 "local_archive": src.get("local_archive"),
                 "local_dir": src.get("local_dir"),
+                "event_pages": src.get("event_pages"),
                 "backend": manifest.get("backend"),
             }),
         }, ["source_key"])

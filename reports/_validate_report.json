@@ -151,8 +151,8 @@
       "level": "INFO",
       "area": "enum",
       "check": "state_delta.field='unknown'",
-      "detail": "461 条未识别字段（保留原文，未臆造语义）",
-      "value": 461
+      "detail": "1564 条未识别字段（保留原文，未臆造语义）",
+      "value": 1564
     },
     {
       "level": "PASS",
@@ -172,7 +172,7 @@
       "level": "INFO",
       "area": "event",
       "check": "规模",
-      "detail": "events=21340 choices=7351 rewards=8357 deltas=23996",
+      "detail": "events=21340 choices=22792 rewards=26405 deltas=69588",
       "value": null
     },
     {
@@ -214,14 +214,14 @@
       "level": "INFO",
       "area": "event",
       "check": "无法解析奖励占比",
-      "detail": "0.23%（原文保留于 raw_text）",
-      "value": 0.23
+      "detail": "0.45%（原文保留于 raw_text）",
+      "value": 0.45
     },
     {
       "level": "PASS",
       "area": "event",
       "check": "unparsed 占比 < 50%",
-      "detail": "当前 0.23%",
+      "detail": "当前 0.45%",
       "value": null
     },
     {
@@ -256,7 +256,7 @@
       "level": "INFO",
       "area": "provenance",
       "check": "溯源与交叉验证",
-      "detail": "溯源行 37552，其中已交叉验证 9215（24.54%）",
+      "detail": "溯源行 46383，其中已交叉验证 9215（19.87%）",
       "value": null
     },
     {
@@ -277,7 +277,7 @@
       "level": "PASS",
       "area": "provenance",
       "check": "原始文件 sha256 一致",
-      "detail": "166 个文件哈希全部一致",
+      "detail": "175 个文件哈希全部一致",
       "value": null
     },
     {
@@ -291,7 +291,7 @@
       "level": "PASS",
       "area": "coverage",
       "check": "coverage_stat 已写入",
-      "detail": "426 项指标",
+      "detail": "429 项指标",
       "value": null
     },
     {
@@ -312,8 +312,8 @@
       "level": "INFO",
       "area": "coverage",
       "check": "P0 缺口",
-      "detail": "2 项（详见 reports/CONFLICTS_AND_GAPS.md）",
-      "value": 2
+      "detail": "1 项（详见 reports/CONFLICTS_AND_GAPS.md）",
+      "value": 1
     },
     {
       "level": "PASS",

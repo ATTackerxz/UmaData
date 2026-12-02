@@ -1,7 +1,7 @@
 # 原始数据与来源清单
 
-- 生成时间：2026-12-02 02:52:10 +0800
-- 数据源 7 个，原始文件 166 个，合计 18.39 MiB
+- 生成时间：2026-12-02 11:58:28 +0800
+- 数据源 7 个，原始文件 175 个，合计 25.41 MiB
 - 原始文件完整保存在 `raw/`，与清洗后的数据库分离；清单同时存于 `raw/_manifest.json`（可由 `scripts/fetch_sources.py` 重建）。
 - 每个文件的 `sha256` 在 `scripts/validate_db.py` 中会重新计算比对，确保原始数据未漂移。
 
@@ -9,7 +9,7 @@
 
 | source_key | 名称 | 类型 | 服务器 | 上游 | 分支 | commit | 数据版本 | 许可证 | 文件数 |
 |---|---|---|---|---|---|---|---|---|---|
-| biligame-wiki | 国服 Bilibili Wiki（赛马娘 WIKI）数据模块 | mediawiki-data | cn | https://wiki.biligame.com/umamusume/ |  |  | revid-159574@2026-11-30 | unspecified | 8 |
+| biligame-wiki | 国服 Bilibili Wiki（赛马娘 WIKI）数据模块 | mediawiki-data | cn | https://wiki.biligame.com/umamusume/ |  |  | revid-159574@2026-11-30 | unspecified | 17 |
 | uma-android-automation | uma-android-automation (steve1316) src/data | github-data | global | https://github.com/steve1316/uma-android-automation | master | 7eece8ee0141 | 7eece8ee0141963edd6c67b3ffa9a6f0d28aae8e | GPL-3.0 | 7 |
 | umaai-larc | UmaAi (hzyhhzy) LArc 分支 | simulator-data | cn | https://github.com/hzyhhzy/UmaAi | LArc | d69b0c815e7e | d69b0c815e7e9bad503a40f0783ebb24c2f981af | MIT | 19 |
 | umaai-master | UmaAi (hzyhhzy) master 分支 | simulator-data | cn | https://github.com/hzyhhzy/UmaAi | master | e855d52e6bf7 | e855d52e6bf7284269df84ab61aca4f687c19b26 | MIT | 19 |
@@ -25,11 +25,20 @@
 - 服务器归属：cn（国服（简体中文，闪耀！优俊少女））
 - 许可证：unspecified
 - 许可证备注：BWIKI 未通过 API 暴露 rightsinfo（siteinfo.rightsinfo 返回空）。本库只提取其中的游戏数据事实（ID、名称、归属关系），逐页记录 revid 与抓取时间以便溯源；不复制 Wiki 的说明性正文，也不对外二次分发页面内容。
-- 获取时间：2026-12-02T00:33:36+0800
-- 原始文件：8 个
+- 获取时间：2026-12-02T10:12:51+0800
+- 原始文件：17 个
 
 | rel_path | bytes | encoding | sha256(前16) |
 |---|---|---|---|
+| biligame-wiki/event_pages/chunk_000.json | 860232 | utf-8 | f6a2d1c638b95a8b |
+| biligame-wiki/event_pages/chunk_001.json | 823149 | utf-8 | 10d0f5d01fbb0542 |
+| biligame-wiki/event_pages/chunk_002.json | 805445 | utf-16 | 959a34f80ace3aa9 |
+| biligame-wiki/event_pages/chunk_003.json | 842476 | utf-16 | a598a0aaa6a82fdd |
+| biligame-wiki/event_pages/chunk_004.json | 841442 | utf-16 | ee8773f78d143e39 |
+| biligame-wiki/event_pages/chunk_005.json | 854133 | utf-16 | 1b85808e480afb27 |
+| biligame-wiki/event_pages/chunk_006.json | 849098 | utf-16 | dabc42898c4d099b |
+| biligame-wiki/event_pages/chunk_007.json | 837846 | utf-16 | c1a38b635d5ae6b6 |
+| biligame-wiki/event_pages/chunk_008.json | 641015 | utf-16 | e7e7ea3041873e60 |
 | biligame-wiki/modules/common_text_zh_hans.lua | 498255 | utf-8 | b884f00167087d89 |
 | biligame-wiki/modules/event_db.lua | 1732484 | utf-8 | 1f0d26c3ee3ed4eb |
 | biligame-wiki/modules/event_db2.lua | 744624 | utf-8 | e52a1d3ee527c6a2 |
@@ -47,7 +56,7 @@
 - 服务器归属：global（国际服（Umamusume Pretty Derby））
 - 许可证：GPL-3.0
 - 许可证备注：GPL-3.0。本库只消费其抓取产出的 JSON 数据文件，未复制、未改写、未分发该仓库的任何代码；上游 LICENSE 原文已完整保留于 raw/ 下。数据为国际服（global）口径，与国服存在版本差，入库时逐条标注 server='global'。
-- 获取时间：2026-12-02T00:33:36+0800
+- 获取时间：2026-12-02T10:12:51+0800
 - 原始文件：7 个
 
 | rel_path | bytes | encoding | sha256(前16) |
@@ -68,7 +77,7 @@
 - 服务器归属：cn（国服（简体中文，闪耀！优俊少女））
 - 许可证：MIT
 - 许可证备注：—
-- 获取时间：2026-12-02T00:33:36+0800
+- 获取时间：2026-12-02T10:12:51+0800
 - 原始文件：19 个
 
 | rel_path | bytes | encoding | sha256(前16) |
@@ -101,7 +110,7 @@
 - 服务器归属：cn（国服（简体中文，闪耀！优俊少女））
 - 许可证：MIT
 - 许可证备注：—
-- 获取时间：2026-12-02T00:33:36+0800
+- 获取时间：2026-12-02T10:12:51+0800
 - 原始文件：19 个
 
 | rel_path | bytes | encoding | sha256(前16) |
@@ -134,7 +143,7 @@
 - 服务器归属：cn（国服（简体中文，闪耀！优俊少女））
 - 许可证：MIT
 - 许可证备注：—
-- 获取时间：2026-12-02T00:33:36+0800
+- 获取时间：2026-12-02T10:12:51+0800
 - 原始文件：19 个
 
 | rel_path | bytes | encoding | sha256(前16) |
@@ -167,7 +176,7 @@
 - 服务器归属：cn（国服（简体中文，闪耀！优俊少女））
 - 许可证：unspecified
 - 许可证备注：—
-- 获取时间：2026-12-02T00:33:36+0800
+- 获取时间：2026-12-02T10:12:51+0800
 - 原始文件：19 个
 
 | rel_path | bytes | encoding | sha256(前16) |
@@ -200,7 +209,7 @@
 - 服务器归属：jp（日服（ウマ娘 プリティーダービー））
 - 许可证：AGPL-3.0-or-later
 - 许可证备注：—
-- 获取时间：2026-12-02T00:33:36+0800
+- 获取时间：2026-12-02T10:12:51+0800
 - 原始文件：75 个
 
 | rel_path | bytes | encoding | sha256(前16) |

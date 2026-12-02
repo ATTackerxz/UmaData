@@ -1,0 +1,22 @@
+{
+ "candidate_titles": 8733,
+ "chunk_count": 9,
+ "chunk_size": 1000,
+ "chunks": [
+  "chunk_000.json",
+  "chunk_001.json",
+  "chunk_002.json",
+  "chunk_003.json",
+  "chunk_004.json",
+  "chunk_005.json",
+  "chunk_006.json",
+  "chunk_007.json",
+  "chunk_008.json"
+ ],
+ "fetched_pages": 8733,
+ "generated_at": "2026-12-02T10:12:51+0800",
+ "max_revid": 147435,
+ "max_timestamp": "2026-11-09T09:22:02Z",
+ "missing_pages": 0,
+ "template": "模块:事件查询"
+}
