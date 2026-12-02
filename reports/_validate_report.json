@@ -1,0 +1,326 @@
+{
+  "summary": {
+    "PASS": 40,
+    "WARN": 0,
+    "FAIL": 0,
+    "INFO": 5
+  },
+  "ok": true,
+  "checks": [
+    {
+      "level": "PASS",
+      "area": "sqlite",
+      "check": "quick_check",
+      "detail": "PRAGMA quick_check = ok",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "sqlite",
+      "check": "integrity_check",
+      "detail": "PRAGMA integrity_check = ok",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "sqlite",
+      "check": "foreign_key_check",
+      "detail": "0 处违例",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "schema",
+      "check": "全部表存在",
+      "detail": "43 张表齐备",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "schema",
+      "check": "关键表非空",
+      "detail": "29 张关键表均有数据",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "orphan",
+      "check": "event_choice_without_event",
+      "detail": "0 行孤儿记录",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "orphan",
+      "check": "event_reward_without_choice",
+      "detail": "0 行孤儿记录",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "orphan",
+      "check": "state_delta_without_reward",
+      "detail": "0 行孤儿记录",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "orphan",
+      "check": "uma_variant_without_status",
+      "detail": "0 行孤儿记录",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "orphan",
+      "check": "support_card_without_level",
+      "detail": "0 行孤儿记录",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "orphan",
+      "check": "race_without_name_ja",
+      "detail": "0 行孤儿记录",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "state_delta.field",
+      "detail": "全部取值合法（允许集合 24 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "state_delta.op",
+      "detail": "全部取值合法（允许集合 4 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "event_reward.parse_status",
+      "detail": "全部取值合法（允许集合 3 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "event_reward.kind",
+      "detail": "全部取值合法（允许集合 3 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "event.category",
+      "detail": "全部取值合法（允许集合 16 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "support_card.card_type",
+      "detail": "全部取值合法（允许集合 7 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "name_entry.lang",
+      "detail": "全部取值合法（允许集合 4 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "name_entry.script",
+      "detail": "全部取值合法（允许集合 4 项）",
+      "value": 0
+    },
+    {
+      "level": "PASS",
+      "area": "enum",
+      "check": "source.server",
+      "detail": "全部取值合法（允许集合 4 项）",
+      "value": 0
+    },
+    {
+      "level": "INFO",
+      "area": "enum",
+      "check": "state_delta.field='unknown'",
+      "detail": "461 条未识别字段（保留原文，未臆造语义）",
+      "value": 461
+    },
+    {
+      "level": "PASS",
+      "area": "card_type",
+      "check": "支援卡类型全部回填",
+      "detail": "568/568 有 card_type",
+      "value": 568
+    },
+    {
+      "level": "PASS",
+      "area": "card_type",
+      "check": "friend/group 两类均非空",
+      "detail": "friend=21 group=5（若 5/6 写反会导致某一类为 0）",
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "area": "event",
+      "check": "规模",
+      "detail": "events=21340 choices=7351 rewards=8357 deltas=23996",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "event",
+      "check": "选项序号唯一",
+      "detail": "0 组重复 (event_id, choice_index)",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "event",
+      "check": "event_uid 唯一",
+      "detail": "0 个重复",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "event",
+      "check": "structured 奖励必有 delta",
+      "detail": "0 条标记为 structured 却无任何 state_delta（应为 partial/unparsed）",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "event",
+      "check": "概率取值在 [0,1]",
+      "detail": "0 条越界",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "event",
+      "check": "事件链序号合法",
+      "detail": "0 条有 chain_uid 但 chain_index 缺失或 <1",
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "area": "event",
+      "check": "无法解析奖励占比",
+      "detail": "0.23%（原文保留于 raw_text）",
+      "value": 0.23
+    },
+    {
+      "level": "PASS",
+      "area": "event",
+      "check": "unparsed 占比 < 50%",
+      "detail": "当前 0.23%",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "每个数据源都登记了许可证",
+      "detail": "缺许可证 []",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "raw_file.sha256 均为 64 位十六进制",
+      "detail": "0 条异常",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "每个数据源都有版本标识（commit/tag）",
+      "detail": "缺版本 []",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "row_provenance.raw_file_id 有效",
+      "detail": "0 条悬空引用",
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "area": "provenance",
+      "check": "溯源与交叉验证",
+      "detail": "溯源行 37552，其中已交叉验证 9215（24.54%）",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "存在已交叉验证的行",
+      "detail": "cross_validated=1 共 9215 行",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "原始文件均存在",
+      "detail": "缺失 0 个：[]",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "provenance",
+      "check": "原始文件 sha256 一致",
+      "detail": "166 个文件哈希全部一致",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "coverage",
+      "check": "所有 import_run 状态为 ok",
+      "detail": "1 次导入均成功",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "coverage",
+      "check": "coverage_stat 已写入",
+      "detail": "426 项指标",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "coverage",
+      "check": "stats.integrity_check 通过",
+      "detail": "fk=0 quick_check_ok=True",
+      "value": null
+    },
+    {
+      "level": "PASS",
+      "area": "coverage",
+      "check": "每条冲突都有 resolution 说明",
+      "detail": "0 条冲突未给出取舍说明",
+      "value": null
+    },
+    {
+      "level": "INFO",
+      "area": "coverage",
+      "check": "P0 缺口",
+      "detail": "2 项（详见 reports/CONFLICTS_AND_GAPS.md）",
+      "value": 2
+    },
+    {
+      "level": "PASS",
+      "area": "coverage",
+      "check": "缺口已登记",
+      "detail": "data_gap 非空即视为已登记",
+      "value": null
+    }
+  ]
+}

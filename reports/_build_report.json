@@ -1,0 +1,1505 @@
+{
+  "run_id": 1,
+  "umasim": {
+    "chara": {
+      "variants": 276,
+      "charas": 136,
+      "rows": 4295,
+      "rel": "umasim/data/chara.txt",
+      "raw_file_id": 46
+    },
+    "support_card": {
+      "cards": 556,
+      "levels": 2780,
+      "rel": "umasim/data/support_card.txt"
+    },
+    "skills": {
+      "skills": 2194,
+      "info_blocks": 2274,
+      "rel": "umasim/data/skill_data.txt"
+    },
+    "races": {
+      "races": 376,
+      "rel": "umasim/data/race.txt"
+    },
+    "goals": {
+      "goals": 1615,
+      "linked": 1041,
+      "unlinked": 574,
+      "rel": "umasim/data/goal_race.txt"
+    },
+    "team_members": {
+      "rows": 542,
+      "matched_to_chara": 529,
+      "rel": "umasim/data/team_member.txt"
+    },
+    "training": {
+      "rows": 25,
+      "rel": "umasim/data/training.txt"
+    },
+    "courses": {
+      "tracks": 17,
+      "courses": 137,
+      "rel": "umasim/race/src/commonMain/kotlin/io/github/mee1080/umasim/race/data/rawData.kt"
+    },
+    "status_effects": {
+      "effects": 36,
+      "rel": "umasim/core/src/commonMain/kotlin/io/github/mee1080/umasim/data/systemData.kt"
+    },
+    "green_factors": {
+      "rows": 1360,
+      "variants_matched": 272,
+      "rel": "umasim/data/green_factor.md"
+    },
+    "scenario_docs": {
+      "docs": 16
+    }
+  },
+  "umaai": {
+    "umaai-larc": {
+      "uma_db": {
+        "variants": 159,
+        "turn_flags": 1378,
+        "free_races": 0,
+        "rel": "UmaAi-LArc/db/umaDB.json"
+      },
+      "card_db": {
+        "cards": 362,
+        "levels": 1810,
+        "rel": "UmaAi-LArc/db/cardDB.json"
+      },
+      "game_constants": {
+        "constants": 23,
+        "score_rows": 2801,
+        "buff_names": 13,
+        "total_turn": 67,
+        "encoding": "gb18030",
+        "rel": "UmaAi-LArc/UmaSimulator/GameDatabase/GameConstants.cpp"
+      }
+    },
+    "umaai-uaf": {
+      "uma_db": {
+        "variants": 171,
+        "turn_flags": 1476,
+        "free_races": 90,
+        "rel": "UmaAi-UAF/db/umaDB.json"
+      },
+      "card_db": {
+        "cards": 387,
+        "levels": 1935,
+        "rel": "UmaAi-UAF/db/cardDB.json"
+      },
+      "game_constants": {
+        "constants": 18,
+        "score_rows": 2801,
+        "buff_names": 0,
+        "total_turn": 78,
+        "encoding": "gb18030",
+        "rel": "UmaAi-UAF/UmaSimulator/GameDatabase/GameConstants.cpp"
+      }
+    },
+    "umaai-master": {
+      "uma_db": {
+        "variants": 198,
+        "turn_flags": 1721,
+        "free_races": 99,
+        "rel": "UmaAi-master/db/umaDB.json"
+      },
+      "card_db": {
+        "cards": 434,
+        "levels": 2170,
+        "rel": "UmaAi-master/db/cardDB.json"
+      },
+      "game_constants": {
+        "constants": 16,
+        "score_rows": 2801,
+        "buff_names": 0,
+        "total_turn": 78,
+        "encoding": "utf-8",
+        "rel": "UmaAi-master/UmaSimulator/GameDatabase/GameConstants.cpp"
+      }
+    }
+  },
+  "uat": {
+    "races": {
+      "rows": 376,
+      "matched": 362,
+      "unmatched": 14,
+      "stats": {
+        "matched:turn+distance+ground_unique": 153,
+        "matched:turn+name_exact": 173,
+        "matched:turn+distance+ground+course": 32,
+        "unmatched:ambiguous": 14,
+        "matched:turn+distance+ground+grade": 4
+      },
+      "track_aliases": {
+        "函館": "函馆",
+        "中京": "中京",
+        "新潟": "新潟",
+        "小倉": "小倉",
+        "札幌": "札幌",
+        "中山": "中山",
+        "阪神": "阪神",
+        "東京": "东京",
+        "京都": "京都",
+        "福島": "福岛",
+        "大井": "大井"
+      },
+      "track_aliases_reverse": {
+        "函馆": "函館",
+        "中京": "中京",
+        "新潟": "新潟",
+        "小倉": "小倉",
+        "小仓": "小倉",
+        "札幌": "札幌",
+        "中山": "中山",
+        "阪神": "阪神",
+        "东京": "東京",
+        "京都": "京都",
+        "福岛": "福島",
+        "松浪": "福島",
+        "大井": "大井"
+      }
+    },
+    "unmatched_sample": [
+      {
+        "lineno": 45,
+        "turn": 23,
+        "external_id": "2302",
+        "time_label": "12月前",
+        "name": "阪神初级少女杯赛",
+        "grade": "G1",
+        "course_cn": "阪神",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 1600,
+        "direction": "顺",
+        "inner_outer": "外",
+        "distance_type_cn": "英里"
+      },
+      {
+        "lineno": 46,
+        "turn": 23,
+        "external_id": "2303",
+        "time_label": "12月前",
+        "name": "朝日杯未来锦标赛",
+        "grade": "G1",
+        "course_cn": "阪神",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 1600,
+        "direction": "顺",
+        "inner_outer": "外",
+        "distance_type_cn": "英里"
+      },
+      {
+        "lineno": 97,
+        "turn": 34,
+        "external_id": "3403",
+        "time_label": "5月后",
+        "name": "奥克斯",
+        "grade": "G1",
+        "course_cn": "东京",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2400,
+        "direction": "逆",
+        "inner_outer": null,
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 98,
+        "turn": 34,
+        "external_id": "3404",
+        "time_label": "5月后",
+        "name": "东京优骏（日本德比）",
+        "grade": "G1",
+        "course_cn": "东京",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2400,
+        "direction": "逆",
+        "inner_outer": null,
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 100,
+        "turn": 35,
+        "external_id": "3501",
+        "time_label": "6月前",
+        "name": "人鱼锦标赛",
+        "grade": "G3",
+        "course_cn": "阪神",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2000,
+        "direction": "顺",
+        "inner_outer": "内",
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 104,
+        "turn": 35,
+        "external_id": "3505",
+        "time_label": "6月前",
+        "name": "鸣尾纪念",
+        "grade": "G3",
+        "course_cn": "阪神",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2000,
+        "direction": "顺",
+        "inner_outer": "内",
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 152,
+        "turn": 42,
+        "external_id": "4203",
+        "time_label": "9月后",
+        "name": "全国邀请赛",
+        "grade": "G2",
+        "course_cn": "中山",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2200,
+        "direction": "顺",
+        "inner_outer": "外",
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 153,
+        "turn": 42,
+        "external_id": "4204",
+        "time_label": "9月后",
+        "name": "圣光纪念",
+        "grade": "G2",
+        "course_cn": "中山",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2200,
+        "direction": "顺",
+        "inner_outer": "外",
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 157,
+        "turn": 43,
+        "external_id": "4301",
+        "time_label": "10月前",
+        "name": "每日王冠",
+        "grade": "G2",
+        "course_cn": "东京",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 1800,
+        "direction": "逆",
+        "inner_outer": null,
+        "distance_type_cn": "英里"
+      },
+      {
+        "lineno": 159,
+        "turn": 43,
+        "external_id": "4303",
+        "time_label": "10月前",
+        "name": "府中优俊少女锦标赛",
+        "grade": "G2",
+        "course_cn": "东京",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 1800,
+        "direction": "逆",
+        "inner_outer": null,
+        "distance_type_cn": "英里"
+      },
+      {
+        "lineno": 279,
+        "turn": 59,
+        "external_id": "5901",
+        "time_label": "6月前",
+        "name": "人鱼锦标赛",
+        "grade": "G3",
+        "course_cn": "阪神",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2000,
+        "direction": "顺",
+        "inner_outer": "内",
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 283,
+        "turn": 59,
+        "external_id": "5905",
+        "time_label": "6月前",
+        "name": "鸣尾纪念",
+        "grade": "G3",
+        "course_cn": "阪神",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 2000,
+        "direction": "顺",
+        "inner_outer": "内",
+        "distance_type_cn": "中距离"
+      },
+      {
+        "lineno": 329,
+        "turn": 67,
+        "external_id": "6701",
+        "time_label": "10月前",
+        "name": "每日王冠",
+        "grade": "G2",
+        "course_cn": "东京",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 1800,
+        "direction": "逆",
+        "inner_outer": null,
+        "distance_type_cn": "英里"
+      },
+      {
+        "lineno": 331,
+        "turn": 67,
+        "external_id": "6703",
+        "time_label": "10月前",
+        "name": "府中优俊少女锦标赛",
+        "grade": "G2",
+        "course_cn": "东京",
+        "ground_raw": "草地",
+        "ground": "TURF",
+        "ground_code": 1,
+        "distance": 1800,
+        "direction": "逆",
+        "inner_outer": null,
+        "distance_type_cn": "英里"
+      }
+    ],
+    "localization": {
+      "terms": 51,
+      "rel": "UmamusumeAutoTrainer/bot/base/localization.py"
+    },
+    "event_policies": {
+      "events": 6,
+      "rel": "UmamusumeAutoTrainer/module/umamusume/script/cultivate_task/event/manifest.py"
+    }
+  },
+  "events": {
+    "events": 129,
+    "choices": 185,
+    "rewards": 203,
+    "deltas": 936,
+    "unparsed": 13,
+    "missing": [],
+    "larc_race_entries": 6,
+    "outing": {
+      "events": 72,
+      "choices": 117,
+      "rewards": 132,
+      "deltas": 676,
+      "unparsed": 0,
+      "missing": []
+    },
+    "scenario": {
+      "events": 57,
+      "choices": 68,
+      "rewards": 71,
+      "deltas": 260,
+      "unparsed": 13,
+      "missing": []
+    }
+  },
+  "biliwiki": {
+    "status": "ok",
+    "event_title_records": 14247,
+    "skill_names": {
+      "module_records": 1289,
+      "descriptions_available": 1289,
+      "names_inserted": 1229,
+      "skill_ids_not_in_db": 60,
+      "skill_ids_not_in_db_sample": [
+        "1000011",
+        "1000012",
+        "1000013",
+        "1000014",
+        "1000015",
+        "1000016",
+        "200771",
+        "200772",
+        "200781",
+        "200791"
+      ],
+      "skill_total_in_db": 2194,
+      "coverage_of_db_skills": 0.5602
+    },
+    "events": {
+      "raw_records": 20857,
+      "events": 17376,
+      "distinct_story_ids": 16916,
+      "with_cn_title": 11495,
+      "by_owner_type": {
+        "chara": 12974,
+        "chara_variant": 987,
+        "generic": 1650,
+        "support_card": 1230,
+        "support_chara": 535
+      }
+    },
+    "cn_names": {
+      "compared": 461,
+      "differing": 323,
+      "chara_names": 126,
+      "support_card_names": 362,
+      "variant_costume_names": 161
+    }
+  },
+  "uaa": {
+    "status": "ok",
+    "chara_index_size": 93,
+    "scopes": {
+      "characters": {
+        "owners": 72,
+        "events": 3051,
+        "owner_id_resolved": 72,
+        "chains": 0,
+        "by_category": {
+          "character": 3051
+        }
+      },
+      "supports": {
+        "owners": 89,
+        "events": 740,
+        "owner_id_resolved": 0,
+        "chains": 178,
+        "by_category": {
+          "support_card": 250,
+          "support_card_chain": 490
+        }
+      },
+      "scenarios": {
+        "owners": 4,
+        "events": 38,
+        "owner_id_resolved": 0,
+        "chains": 0,
+        "by_category": {
+          "scenario_fixed": 38
+        }
+      }
+    },
+    "skills": {
+      "module_skills": 697,
+      "names_inserted": 643,
+      "info_texts": 643,
+      "skill_ids_not_in_db": 54,
+      "skill_ids_not_in_db_sample": [
+        "201011",
+        "201441",
+        "300091",
+        "201091",
+        "202361",
+        "300101",
+        "201121",
+        "201501",
+        "201371",
+        "201372"
+      ],
+      "sp_cost_same": 257,
+      "sp_cost_differing": 213
+    },
+    "totals": {
+      "events": 3829,
+      "choices": 7160,
+      "rewards": 8148,
+      "deltas": 23060,
+      "unparsed": 0
+    }
+  },
+  "crossval": {
+    "card_type": {
+      "shared_cards": 422,
+      "derived_map": {
+        "0": "speed",
+        "1": "stamina",
+        "2": "power",
+        "3": "guts",
+        "4": "wisdom",
+        "5": "friend",
+        "6": "group"
+      },
+      "ambiguous_numbers": [],
+      "branch_conflicts": 0,
+      "cards_updated": 434,
+      "vote_detail": {
+        "0": {
+          "speed": 92
+        },
+        "1": {
+          "stamina": 76
+        },
+        "2": {
+          "power": 81
+        },
+        "3": {
+          "guts": 87
+        },
+        "4": {
+          "wisdom": 78
+        },
+        "5": {
+          "friend": 4
+        },
+        "6": {
+          "group": 4
+        }
+      },
+      "cn_prefix_cards": {
+        "0": 250,
+        "1": 210,
+        "2": 223,
+        "3": 235,
+        "4": 209,
+        "5": 44,
+        "6": 12
+      },
+      "cn_prefix_votes": {
+        "0": {
+          "speed": 250
+        },
+        "1": {
+          "stamina": 210
+        },
+        "2": {
+          "power": 223
+        },
+        "3": {
+          "guts": 235
+        },
+        "4": {
+          "wisdom": 209
+        },
+        "5": {
+          "friend": 44
+        },
+        "6": {
+          "group": 12
+        }
+      },
+      "cn_prefix_unprefixed": 0
+    },
+    "variant_status": {
+      "table": "uma_variant_status",
+      "compared": 528,
+      "matched": 528,
+      "mismatched": 0,
+      "null_skipped": 0,
+      "cross_validated_rows": 1056
+    },
+    "variant_growth": {
+      "table": "uma_growth",
+      "compared": 528,
+      "matched": 528,
+      "mismatched": 0,
+      "null_skipped": 0,
+      "cross_validated_rows": 1056
+    },
+    "hint_level_convention": {
+      "compared": 2110,
+      "offset_one": 1540,
+      "equal_zero": 570,
+      "unexplained": 0,
+      "histogram": {
+        "cn0_jp0": 570,
+        "cn1_jp0": 99,
+        "cn2_jp1": 437,
+        "cn3_jp2": 875,
+        "cn4_jp3": 116,
+        "cn5_jp4": 13
+      }
+    },
+    "support_card_level": {
+      "pairs": 5745,
+      "pairs_all_match": 5130,
+      "fields_compared": 22910,
+      "fields_matched": 22205,
+      "fields_mismatched": 705,
+      "fields_null_skipped": 5815,
+      "by_field": {
+        "friend": {
+          "compared": 5095,
+          "matched": 5095,
+          "mismatched": 0
+        },
+        "motivation": {
+          "compared": 3815,
+          "matched": 3435,
+          "mismatched": 380
+        },
+        "initial_relation": {
+          "compared": 5415,
+          "matched": 5090,
+          "mismatched": 325
+        },
+        "hint_frequency": {
+          "compared": 4075,
+          "matched": 4075,
+          "mismatched": 0
+        },
+        "specialty_rate": {
+          "compared": 4510,
+          "matched": 4510,
+          "mismatched": 0
+        }
+      },
+      "mismatch_cards": [
+        20002,
+        20004,
+        20010,
+        20013,
+        20014,
+        20015,
+        20016,
+        20019,
+        20024,
+        20027,
+        20029,
+        20030,
+        20031,
+        20034,
+        20035,
+        20037,
+        20059,
+        20063,
+        20069,
+        20077,
+        20078,
+        30002,
+        30004,
+        30006,
+        30008,
+        30010,
+        30013,
+        30015,
+        30018,
+        30026,
+        30029,
+        30033,
+        30040,
+        30046,
+        30061,
+        30064,
+        30068,
+        30070,
+        30071,
+        30072,
+        30078,
+        30105
+      ],
+      "mismatch_card_count": 42,
+      "conflict_rows": 48,
+      "cross_validated_rows": {
+        "support_card_level_cn": 5130,
+        "support_card_level": 5130
+      }
+    },
+    "name_scripts": {
+      "total_classified": 8918,
+      "by_script": {
+        "ja": 4065,
+        "zh-Hans": 4051,
+        "latin": 802
+      },
+      "by_entity": {
+        "friend_chara": {
+          "ja": 8
+        },
+        "race": {
+          "ja": 571,
+          "zh-Hans": 167
+        },
+        "skill": {
+          "latin": 643,
+          "ja": 2299,
+          "zh-Hans": 1124
+        },
+        "support_card": {
+          "ja": 662,
+          "zh-Hans": 2260
+        },
+        "track": {
+          "ja": 25,
+          "zh-Hans": 5
+        },
+        "uma": {
+          "ja": 150,
+          "zh-Hans": 200
+        },
+        "uma_variant": {
+          "latin": 159,
+          "ja": 350,
+          "zh-Hans": 295
+        }
+      }
+    },
+    "name_variants": {
+      "entities_checked": 679,
+      "name_variants": 4,
+      "master_overridden": 2
+    },
+    "names": {
+      "uma": {
+        "label": "马娘（角色）",
+        "total": 136,
+        "ja": 136,
+        "zh_cn": 104,
+        "both": 104,
+        "zh_cn_native": 104,
+        "cn_coverage": 0.7647,
+        "cn_native_coverage": 0.7647
+      },
+      "uma_variant": {
+        "label": "马娘育成卡",
+        "total": 276,
+        "ja": 276,
+        "zh_cn": 156,
+        "both": 156,
+        "zh_cn_native": 156,
+        "cn_coverage": 0.5652,
+        "cn_native_coverage": 0.5652
+      },
+      "support_card": {
+        "label": "支援卡",
+        "total": 568,
+        "ja": 557,
+        "zh_cn": 419,
+        "both": 408,
+        "zh_cn_native": 419,
+        "cn_coverage": 0.7183,
+        "cn_native_coverage": 0.7377
+      },
+      "race": {
+        "label": "比赛",
+        "total": 376,
+        "ja": 376,
+        "zh_cn": 362,
+        "both": 362,
+        "zh_cn_native": 167,
+        "cn_coverage": 0.9628,
+        "cn_native_coverage": 0.4441
+      },
+      "skill": {
+        "label": "技能",
+        "total": 2194,
+        "ja": 2194,
+        "zh_cn": 1229,
+        "both": 1229,
+        "zh_cn_native": 1124,
+        "cn_coverage": 0.5602,
+        "cn_native_coverage": 0.5123
+      },
+      "track": {
+        "label": "场地",
+        "total": 17,
+        "ja": 17,
+        "zh_cn": 11,
+        "both": 11,
+        "zh_cn_native": 4,
+        "cn_coverage": 0.6471,
+        "cn_native_coverage": 0.2353
+      },
+      "friend_chara": {
+        "label": "友人/剧本角色",
+        "total": 8,
+        "ja": 8,
+        "zh_cn": 0,
+        "both": 0,
+        "zh_cn_native": 0,
+        "cn_coverage": 0.0,
+        "cn_native_coverage": 0.0
+      }
+    },
+    "shared_entities": {
+      "support_card": 422,
+      "support_card_jp_only": 134,
+      "support_card_cn_only": 12,
+      "uma_variant": 198,
+      "uma_variant_jp_only": 78,
+      "uma_variant_cn_only": 0,
+      "uma_variant_cn_total": 198,
+      "uma_variant_jp_total": 276,
+      "support_card_jp_total": 556,
+      "support_card_cn_total": 434
+    },
+    "id_mapping": {
+      "event": 16916,
+      "race": 362,
+      "skill": 1229,
+      "support_card": 422,
+      "uma": 107,
+      "uma_variant": 198
+    },
+    "cross_validated_rows": {
+      "uma_variant": 726
+    },
+    "gaps": {
+      "gaps": 14,
+      "static_gaps": 10,
+      "residual_gaps": 4
+    }
+  },
+  "stats": {
+    "tables": {
+      "source": 7,
+      "raw_file": 166,
+      "import_run": 1,
+      "row_provenance": 37552,
+      "name_entry": 8918,
+      "uma": 146,
+      "uma_variant": 276,
+      "uma_variant_status": 4823,
+      "uma_growth": 4823,
+      "uma_aptitude": 143,
+      "uma_goal": 1615,
+      "uma_turn_flag": 4575,
+      "uma_free_race": 189,
+      "uma_skill_hint": 21475,
+      "support_card": 568,
+      "support_card_level": 2780,
+      "support_card_level_cn": 5915,
+      "support_card_skill": 4094,
+      "support_card_hint_status": 1198,
+      "skill": 2194,
+      "skill_invoke": 2745,
+      "skill_info_text": 2917,
+      "track": 17,
+      "course": 137,
+      "race": 376,
+      "race_variant": 738,
+      "training_base": 25,
+      "scenario": 16,
+      "scenario_constant": 58,
+      "score_table": 8403,
+      "event": 21340,
+      "event_choice": 7351,
+      "event_reward": 8357,
+      "state_delta": 23996,
+      "status_effect": 49,
+      "factor": 1,
+      "factor_value": 1360,
+      "id_mapping": 19234,
+      "doc_note": 16,
+      "enum_term": 58,
+      "data_conflict": 591,
+      "data_gap": 14,
+      "coverage_stat": 0
+    },
+    "entities": {
+      "uma_chara": 146,
+      "uma_variant": 276,
+      "uma_variant_by_server": {
+        "cn": 198,
+        "jp": 78
+      },
+      "support_card": 568,
+      "support_card_by_server": {
+        "cn": 434,
+        "jp": 134
+      },
+      "support_card_with_type": 568,
+      "skill": 2194,
+      "race": 376,
+      "course": 137,
+      "uma_goal": 1615,
+      "event": 21340,
+      "event_choice": 7351,
+      "event_reward": 8357,
+      "state_delta": 23996
+    },
+    "names": {
+      "uma": {
+        "total": 136,
+        "ja": 136,
+        "zh_cn": 104,
+        "both": 104,
+        "zh_cn_native": 104,
+        "cn_coverage": 0.7647,
+        "cn_native_coverage": 0.7647,
+        "bilingual_coverage": 0.7647
+      },
+      "uma_variant": {
+        "total": 276,
+        "ja": 276,
+        "zh_cn": 156,
+        "both": 156,
+        "zh_cn_native": 156,
+        "cn_coverage": 0.5652,
+        "cn_native_coverage": 0.5652,
+        "bilingual_coverage": 0.5652
+      },
+      "support_card": {
+        "total": 568,
+        "ja": 557,
+        "zh_cn": 419,
+        "both": 408,
+        "zh_cn_native": 419,
+        "cn_coverage": 0.7377,
+        "cn_native_coverage": 0.7377,
+        "bilingual_coverage": 0.7183
+      },
+      "race": {
+        "total": 376,
+        "ja": 376,
+        "zh_cn": 362,
+        "both": 362,
+        "zh_cn_native": 167,
+        "cn_coverage": 0.9628,
+        "cn_native_coverage": 0.4441,
+        "bilingual_coverage": 0.9628
+      },
+      "skill": {
+        "total": 2194,
+        "ja": 2194,
+        "zh_cn": 1229,
+        "both": 1229,
+        "zh_cn_native": 1124,
+        "cn_coverage": 0.5602,
+        "cn_native_coverage": 0.5123,
+        "bilingual_coverage": 0.5602
+      },
+      "track": {
+        "total": 17,
+        "ja": 17,
+        "zh_cn": 11,
+        "both": 11,
+        "zh_cn_native": 4,
+        "cn_coverage": 0.6471,
+        "cn_native_coverage": 0.2353,
+        "bilingual_coverage": 0.6471
+      },
+      "friend_chara": {
+        "total": 8,
+        "ja": 8,
+        "zh_cn": 0,
+        "both": 0,
+        "zh_cn_native": 0,
+        "cn_coverage": 0.0,
+        "cn_native_coverage": 0.0,
+        "bilingual_coverage": 0.0
+      },
+      "_overall": {
+        "total": 3575,
+        "zh_cn": 2281,
+        "zh_cn_native": 1974,
+        "cn_coverage": 0.638,
+        "cn_native_coverage": 0.5522
+      }
+    },
+    "events": {
+      "events": 21340,
+      "event_choices": 7351,
+      "event_rewards": 8357,
+      "state_deltas": 23996,
+      "reward_structured": 6325,
+      "reward_partial": 2013,
+      "reward_unparsed": 19,
+      "structured_ratio": 0.7569,
+      "unparsed_ratio": 0.0023,
+      "choices_without_reward": 32,
+      "by_parse_status": {
+        "partial": 2013,
+        "structured": 6325,
+        "unparsed": 19
+      },
+      "by_kind": {
+        "conditional": 118,
+        "deterministic": 4374,
+        "random": 3865
+      },
+      "by_category": {
+        "character": 17012,
+        "support_card": 2015,
+        "random_common": 1650,
+        "support_card_chain": 490,
+        "friend_outing": 48,
+        "scenario_fixed": 38,
+        "scenario_after_action": 36,
+        "scenario_before_action": 15,
+        "friend_after_training": 8,
+        "friend_final": 8,
+        "friend_new_year": 8,
+        "automation_policy": 6,
+        "scenario_before_simulation": 3,
+        "scenario_after_simulation": 2,
+        "scenario_before_predict": 1
+      },
+      "distinct_delta_fields": {
+        "hp": 3969,
+        "skill_pt": 3318,
+        "skill_hint": 2505,
+        "relation": 2124,
+        "random_status": 2009,
+        "motivation": 1739,
+        "speed": 1356,
+        "power": 1330,
+        "status_effect": 1242,
+        "guts": 1112,
+        "stamina": 1083,
+        "wisdom": 1025,
+        "unknown": 461,
+        "fan_count": 233,
+        "skill": 154,
+        "max_hp": 123,
+        "scenario_resource": 85,
+        "outing_step": 81,
+        "refresh_turn": 16,
+        "training_level": 11,
+        "aptitude_pt": 9,
+        "next_turn_specialty_rate": 8,
+        "factor": 3
+      },
+      "probabilistic_rewards": 391,
+      "conditional_rewards": 2095
+    },
+    "scenarios": {
+      "larc": {
+        "source_key": "umaai-larc",
+        "total_turn": 67,
+        "uma_variants": 159,
+        "support_cards": 362,
+        "scenario_constants": 23,
+        "score_table_rows": 2801,
+        "scenario_events": 20,
+        "scenario_event_turns": 16,
+        "turn_coverage": 0.2388,
+        "variant_coverage": 0.5761,
+        "card_coverage": 0.6373
+      },
+      "uaf": {
+        "source_key": "umaai-uaf",
+        "total_turn": 78,
+        "uma_variants": 171,
+        "support_cards": 387,
+        "scenario_constants": 18,
+        "score_table_rows": 2801,
+        "scenario_events": 18,
+        "scenario_event_turns": 13,
+        "turn_coverage": 0.1667,
+        "variant_coverage": 0.6196,
+        "card_coverage": 0.6813
+      },
+      "mecha": {
+        "source_key": "umaai-master",
+        "total_turn": 78,
+        "uma_variants": 198,
+        "support_cards": 434,
+        "scenario_constants": 16,
+        "score_table_rows": 2801,
+        "scenario_events": 0,
+        "scenario_event_turns": 0,
+        "turn_coverage": 0.0,
+        "variant_coverage": 0.7174,
+        "card_coverage": 0.7641
+      },
+      "_friend": {
+        "events": 72,
+        "charas": 8
+      },
+      "_uma_variant_total": 276,
+      "_support_card_total": 568
+    },
+    "conflicts": {
+      "total": 591,
+      "by_severity": {
+        "info": 537,
+        "warn": 54
+      },
+      "by_entity_type": {
+        "support_card": 304,
+        "skill": 213,
+        "support_card_level": 48,
+        "uma": 23,
+        "enum:support_card_type": 2,
+        "convention:support_card_hint_level": 1
+      },
+      "gaps": 14,
+      "gaps_by_priority": {
+        "P0": 2,
+        "P1": 7,
+        "P2": 5
+      }
+    },
+    "provenance": {
+      "sources": 7,
+      "raw_files": 166,
+      "raw_bytes": 19284925,
+      "provenance_rows": 37552,
+      "cross_validated_rows": 9215,
+      "by_source": {
+        "biligame-wiki": 18605,
+        "uma-android-automation": 4472,
+        "umaai-larc": 2417,
+        "umaai-master": 2944,
+        "umaai-uaf": 2593,
+        "umamusume-auto-trainer": 362,
+        "umasim": 6159
+      }
+    },
+    "integrity": {
+      "foreign_key_violations": 0,
+      "foreign_key_sample": [],
+      "quick_check_ok": true,
+      "orphans": {
+        "event_choice_without_event": 0,
+        "event_reward_without_choice": 0,
+        "state_delta_without_reward": 0,
+        "uma_variant_without_status": 0,
+        "support_card_without_level": 0,
+        "race_without_name_ja": 0
+      }
+    },
+    "crossval": {
+      "card_type": {
+        "shared_cards": 422,
+        "derived_map": {
+          "0": "speed",
+          "1": "stamina",
+          "2": "power",
+          "3": "guts",
+          "4": "wisdom",
+          "5": "friend",
+          "6": "group"
+        },
+        "ambiguous_numbers": [],
+        "branch_conflicts": 0,
+        "cards_updated": 434,
+        "vote_detail": {
+          "0": {
+            "speed": 92
+          },
+          "1": {
+            "stamina": 76
+          },
+          "2": {
+            "power": 81
+          },
+          "3": {
+            "guts": 87
+          },
+          "4": {
+            "wisdom": 78
+          },
+          "5": {
+            "friend": 4
+          },
+          "6": {
+            "group": 4
+          }
+        },
+        "cn_prefix_cards": {
+          "0": 250,
+          "1": 210,
+          "2": 223,
+          "3": 235,
+          "4": 209,
+          "5": 44,
+          "6": 12
+        },
+        "cn_prefix_votes": {
+          "0": {
+            "speed": 250
+          },
+          "1": {
+            "stamina": 210
+          },
+          "2": {
+            "power": 223
+          },
+          "3": {
+            "guts": 235
+          },
+          "4": {
+            "wisdom": 209
+          },
+          "5": {
+            "friend": 44
+          },
+          "6": {
+            "group": 12
+          }
+        },
+        "cn_prefix_unprefixed": 0
+      },
+      "variant_status": {
+        "table": "uma_variant_status",
+        "compared": 528,
+        "matched": 528,
+        "mismatched": 0,
+        "null_skipped": 0,
+        "cross_validated_rows": 1056
+      },
+      "variant_growth": {
+        "table": "uma_growth",
+        "compared": 528,
+        "matched": 528,
+        "mismatched": 0,
+        "null_skipped": 0,
+        "cross_validated_rows": 1056
+      },
+      "hint_level_convention": {
+        "compared": 2110,
+        "offset_one": 1540,
+        "equal_zero": 570,
+        "unexplained": 0,
+        "histogram": {
+          "cn0_jp0": 570,
+          "cn1_jp0": 99,
+          "cn2_jp1": 437,
+          "cn3_jp2": 875,
+          "cn4_jp3": 116,
+          "cn5_jp4": 13
+        }
+      },
+      "support_card_level": {
+        "pairs": 5745,
+        "pairs_all_match": 5130,
+        "fields_compared": 22910,
+        "fields_matched": 22205,
+        "fields_mismatched": 705,
+        "fields_null_skipped": 5815,
+        "by_field": {
+          "friend": {
+            "compared": 5095,
+            "matched": 5095,
+            "mismatched": 0
+          },
+          "motivation": {
+            "compared": 3815,
+            "matched": 3435,
+            "mismatched": 380
+          },
+          "initial_relation": {
+            "compared": 5415,
+            "matched": 5090,
+            "mismatched": 325
+          },
+          "hint_frequency": {
+            "compared": 4075,
+            "matched": 4075,
+            "mismatched": 0
+          },
+          "specialty_rate": {
+            "compared": 4510,
+            "matched": 4510,
+            "mismatched": 0
+          }
+        },
+        "mismatch_cards": [
+          20002,
+          20004,
+          20010,
+          20013,
+          20014,
+          20015,
+          20016,
+          20019,
+          20024,
+          20027,
+          20029,
+          20030,
+          20031,
+          20034,
+          20035,
+          20037,
+          20059,
+          20063,
+          20069,
+          20077,
+          20078,
+          30002,
+          30004,
+          30006,
+          30008,
+          30010,
+          30013,
+          30015,
+          30018,
+          30026,
+          30029,
+          30033,
+          30040,
+          30046,
+          30061,
+          30064,
+          30068,
+          30070,
+          30071,
+          30072,
+          30078,
+          30105
+        ],
+        "mismatch_card_count": 42,
+        "conflict_rows": 48,
+        "cross_validated_rows": {
+          "support_card_level_cn": 5130,
+          "support_card_level": 5130
+        }
+      },
+      "name_scripts": {
+        "total_classified": 8918,
+        "by_script": {
+          "ja": 4065,
+          "zh-Hans": 4051,
+          "latin": 802
+        },
+        "by_entity": {
+          "friend_chara": {
+            "ja": 8
+          },
+          "race": {
+            "ja": 571,
+            "zh-Hans": 167
+          },
+          "skill": {
+            "latin": 643,
+            "ja": 2299,
+            "zh-Hans": 1124
+          },
+          "support_card": {
+            "ja": 662,
+            "zh-Hans": 2260
+          },
+          "track": {
+            "ja": 25,
+            "zh-Hans": 5
+          },
+          "uma": {
+            "ja": 150,
+            "zh-Hans": 200
+          },
+          "uma_variant": {
+            "latin": 159,
+            "ja": 350,
+            "zh-Hans": 295
+          }
+        }
+      },
+      "name_variants": {
+        "entities_checked": 679,
+        "name_variants": 4,
+        "master_overridden": 2
+      },
+      "names": {
+        "uma": {
+          "label": "马娘（角色）",
+          "total": 136,
+          "ja": 136,
+          "zh_cn": 104,
+          "both": 104,
+          "zh_cn_native": 104,
+          "cn_coverage": 0.7647,
+          "cn_native_coverage": 0.7647
+        },
+        "uma_variant": {
+          "label": "马娘育成卡",
+          "total": 276,
+          "ja": 276,
+          "zh_cn": 156,
+          "both": 156,
+          "zh_cn_native": 156,
+          "cn_coverage": 0.5652,
+          "cn_native_coverage": 0.5652
+        },
+        "support_card": {
+          "label": "支援卡",
+          "total": 568,
+          "ja": 557,
+          "zh_cn": 419,
+          "both": 408,
+          "zh_cn_native": 419,
+          "cn_coverage": 0.7183,
+          "cn_native_coverage": 0.7377
+        },
+        "race": {
+          "label": "比赛",
+          "total": 376,
+          "ja": 376,
+          "zh_cn": 362,
+          "both": 362,
+          "zh_cn_native": 167,
+          "cn_coverage": 0.9628,
+          "cn_native_coverage": 0.4441
+        },
+        "skill": {
+          "label": "技能",
+          "total": 2194,
+          "ja": 2194,
+          "zh_cn": 1229,
+          "both": 1229,
+          "zh_cn_native": 1124,
+          "cn_coverage": 0.5602,
+          "cn_native_coverage": 0.5123
+        },
+        "track": {
+          "label": "场地",
+          "total": 17,
+          "ja": 17,
+          "zh_cn": 11,
+          "both": 11,
+          "zh_cn_native": 4,
+          "cn_coverage": 0.6471,
+          "cn_native_coverage": 0.2353
+        },
+        "friend_chara": {
+          "label": "友人/剧本角色",
+          "total": 8,
+          "ja": 8,
+          "zh_cn": 0,
+          "both": 0,
+          "zh_cn_native": 0,
+          "cn_coverage": 0.0,
+          "cn_native_coverage": 0.0
+        }
+      },
+      "shared_entities": {
+        "support_card": 422,
+        "support_card_jp_only": 134,
+        "support_card_cn_only": 12,
+        "uma_variant": 198,
+        "uma_variant_jp_only": 78,
+        "uma_variant_cn_only": 0,
+        "uma_variant_cn_total": 198,
+        "uma_variant_jp_total": 276,
+        "support_card_jp_total": 556,
+        "support_card_cn_total": 434
+      },
+      "id_mapping": {
+        "event": 16916,
+        "race": 362,
+        "skill": 1229,
+        "support_card": 422,
+        "uma": 107,
+        "uma_variant": 198
+      },
+      "cross_validated_rows": {
+        "uma_variant": 726
+      },
+      "gaps": {
+        "gaps": 14,
+        "static_gaps": 10,
+        "residual_gaps": 4
+      }
+    }
+  },
+  "elapsed_seconds": 5.51
+}

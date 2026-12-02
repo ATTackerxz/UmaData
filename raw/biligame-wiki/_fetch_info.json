@@ -1,0 +1,58 @@
+{
+ "modules/common_text_zh_hans.lua": {
+  "bytes": 498255,
+  "revid": 145762,
+  "sha256": "b884f00167087d89dea8b7544aee7f49700e851adb1421b800b6c04556539f9c",
+  "timestamp": "2026-09-06T07:53:18Z",
+  "title": "模块:简中数据库内容"
+ },
+ "modules/event_db.lua": {
+  "bytes": 1732484,
+  "revid": 159571,
+  "sha256": "1f0d26c3ee3ed4eb86f7de4d68a580e0602174ae728dd2d82dbe35d8e6902e96",
+  "timestamp": "2026-11-30T13:46:41Z",
+  "title": "模块:事件数据库"
+ },
+ "modules/event_db2.lua": {
+  "bytes": 744624,
+  "revid": 159572,
+  "sha256": "e52a1d3ee527c6a2f48fb5c9bb45f85cd8ffc4f5956e780950f380f707abc7f4",
+  "timestamp": "2026-11-30T13:46:43Z",
+  "title": "模块:事件数据库2"
+ },
+ "modules/event_query.lua": {
+  "bytes": 1978,
+  "revid": 139951,
+  "sha256": "b84229fb7cfdea8d26ad6651be463f8344d2f69b0e78825d94f6a0c44cfecab6",
+  "timestamp": "2026-02-26T13:13:29Z",
+  "title": "模块:事件查询"
+ },
+ "modules/event_text_zh_hans.lua": {
+  "bytes": 750461,
+  "revid": 145757,
+  "sha256": "7265f8e3eb1bfdeca62cdcc453ac6baf49dbfbde8bc85b052dd2c5dafb81c968",
+  "timestamp": "2026-09-06T07:51:09Z",
+  "title": "模块:事件简中数据库内容"
+ },
+ "modules/skill_data.lua": {
+  "bytes": 1565953,
+  "revid": 159573,
+  "sha256": "4a5ee811c4ae75c03d905c87e6f0d36307ce1635bedc0764ae969765bca8457c",
+  "timestamp": "2026-11-30T13:46:48Z",
+  "title": "模块:技能数据库内容"
+ },
+ "modules/skill_data2.lua": {
+  "bytes": 1165103,
+  "revid": 159574,
+  "sha256": "37a2ca16fc97b85de47d325fb365d246104213f044b2b06dd3d9a9be27426eb5",
+  "timestamp": "2026-11-30T13:46:51Z",
+  "title": "模块:技能数据库内容2"
+ },
+ "modules/skill_zh_hans.lua": {
+  "bytes": 1738030,
+  "revid": 145758,
+  "sha256": "5f4bce051693d8ed819e662fce4fdcb0450038aff3f3dbcc8c5d7cc6fbd8bf24",
+  "timestamp": "2026-09-06T07:51:33Z",
+  "title": "模块:技能简中数据库内容"
+ }
+}
