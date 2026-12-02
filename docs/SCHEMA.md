@@ -127,9 +127,9 @@ mecha 16 条）。⚠️ `coverage_stat` 中 `scenarios.<key>.scenario_constants
 
 ```
 event (21340)
-  └─ event_choice (22792)          -- 多选项；可带 condition_json 与 probability
-       └─ event_reward (26405)     -- kind: deterministic / random / conditional
-            └─ state_delta (69588) -- field / op / value_num / value_text / target / note
+  └─ event_choice (24179)          -- 多选项；可带 condition_json 与 probability
+       └─ event_reward (27968)     -- kind: deterministic / random / conditional
+            └─ state_delta (74977) -- field / op / value_num / value_text / target / note
 ```
 
 | 表 | 关键列 |
@@ -168,7 +168,7 @@ event (21340)
   四类归属、`category` 与简中标题（`event.raw_locator` 指向 `modules/event_db*.lua`）。
 - `umadata/ingest/biliwiki_events.py` — 正文事件详情页的 `{{事件}}` 模板，给出
   逐选项文本与效果（`event_reward.raw_locator` 指向 `event_pages/chunk_*.json`）。
-  当前 17376 行中 **8881 行**带选项与 State Delta；其余 8495 行是 Wiki 尚未建
+  当前 17376 行中 **9843 行**带选项与 State Delta；其余 7533 行是 Wiki 尚未建
   详情页的事件（`data_gap` P1「国服事件详情页覆盖不全」）。
   同一 `story_id` 会按「事件 × 归属」展开成多行，选项对**每一行都写一份**，
   使下游无论按角色、育成卡还是支援卡取事件都能拿到完整效果。

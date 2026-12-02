@@ -1,6 +1,6 @@
 # 数据覆盖率报告
 
-- 生成时间：2026-12-02 11:58:28 +0800
+- 生成时间：2026-12-02 13:41:41 +0800
 - 覆盖率同时给出「含上游未翻译」与「仅真实简中」两个口径，避免虚高。
 
 ## 1. 实体覆盖
@@ -8,10 +8,10 @@
 | 表 | 行数 |
 |---|---|
 | source | 7 |
-| raw_file | 175 |
+| raw_file | 176 |
 | import_run | 1 |
-| row_provenance | 46383 |
-| name_entry | 17764 |
+| row_provenance | 47351 |
+| name_entry | 18732 |
 | uma | 146 |
 | uma_variant | 276 |
 | uma_variant_status | 4823 |
@@ -38,16 +38,16 @@
 | scenario_constant | 58 |
 | score_table | 8403 |
 | event | 21340 |
-| event_choice | 22792 |
-| event_reward | 26405 |
-| state_delta | 69588 |
+| event_choice | 24179 |
+| event_reward | 27968 |
+| state_delta | 74977 |
 | status_effect | 49 |
 | factor | 1 |
 | id_mapping | 19234 |
 | doc_note | 16 |
 | factor_value | 1360 |
 | enum_term | 58 |
-| data_conflict | 766 |
+| data_conflict | 781 |
 | data_gap | 15 |
 | coverage_stat | 429 |
 
@@ -81,14 +81,14 @@
 | 指标 | 数值 |
 |---|---|
 | 事件总数 | 21340 |
-| 选项总数 | 22792 |
-| 奖励总数 | 26405 |
-| structured | 24010（90.93%） |
-| partial | 2275（8.62%） |
-| unparsed | 120（0.45%） |
-| State Delta 总数 | 69588 |
+| 选项总数 | 24179 |
+| 奖励总数 | 27968 |
+| structured | 25470（91.07%） |
+| partial | 2377（8.50%） |
+| unparsed | 121（0.43%） |
+| State Delta 总数 | 74977 |
 | 无奖励的选项数 | 32 |
-| 条件型奖励 | 6162 |
+| 条件型奖励 | 6503 |
 | 概率型奖励 | 391 |
 
 ## 5. 交叉验证覆盖
@@ -105,7 +105,7 @@
 |---|---|---|---|
 | enum_term | 7 | 7 | 100.00% |
 | event | 21334 | 0 | 0.00% |
-| name_entry | 10703 | 0 | 0.00% |
+| name_entry | 11671 | 0 | 0.00% |
 | race | 738 | 0 | 0.00% |
 | scenario_constant | 58 | 0 | 0.00% |
 | skill | 2194 | 0 | 0.00% |

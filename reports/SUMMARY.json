@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 11:57:57 +0800",
+  "generated_at": "2026-12-02 13:41:04 +0800",
   "headline": {
     "马娘数量（角色本体 uma）": 146,
     "马娘数量（育成卡变体 uma_variant）": 276,
@@ -10,31 +10,31 @@
     "  支援卡·日服来源": 134,
     "  已回填 card_type": 568,
     "事件数量（event）": 21340,
-    "事件选项数量（event_choice）": 22792,
-    "事件奖励数量（event_reward）": 26405,
-    "  已结构化（structured）": 24010,
-    "  部分结构化（partial）": 2275,
-    "  无法解析（unparsed）": 120,
-    "State Delta 条数（state_delta）": 69588,
-    "无法解析奖励占比": "0.45%",
-    "奖励结构化率": "90.93%",
+    "事件选项数量（event_choice）": 24179,
+    "事件奖励数量（event_reward）": 27968,
+    "  已结构化（structured）": 25470,
+    "  部分结构化（partial）": 2377,
+    "  无法解析（unparsed）": 121,
+    "State Delta 条数（state_delta）": 74977,
+    "无法解析奖励占比": "0.43%",
+    "奖励结构化率": "91.07%",
     "技能数量（skill）": 2194,
     "赛事数量（race）": 376,
     "赛道数量（course）": 137,
     "育成目标数量（uma_goal）": 1615,
     "国服名称映射覆盖率（含上游未翻译）": "63.80%",
     "国服名称映射覆盖率（仅真实简中）": "55.22%",
-    "跨源冲突数量（data_conflict）": 766,
+    "跨源冲突数量（data_conflict）": 781,
     "已知数据缺口（data_gap）": 15,
-    "溯源行数 / 已交叉验证": "46383 / 9215（19.87%）"
+    "溯源行数 / 已交叉验证": "47351 / 9215（19.46%）"
   },
   "stats": {
     "tables": {
       "source": 7,
-      "raw_file": 175,
+      "raw_file": 176,
       "import_run": 1,
-      "row_provenance": 46383,
-      "name_entry": 17764,
+      "row_provenance": 47351,
+      "name_entry": 18732,
       "uma": 146,
       "uma_variant": 276,
       "uma_variant_status": 4823,
@@ -61,16 +61,16 @@
       "scenario_constant": 58,
       "score_table": 8403,
       "event": 21340,
-      "event_choice": 22792,
-      "event_reward": 26405,
-      "state_delta": 69588,
+      "event_choice": 24179,
+      "event_reward": 27968,
+      "state_delta": 74977,
       "status_effect": 49,
       "factor": 1,
       "factor_value": 1360,
       "id_mapping": 19234,
       "doc_note": 16,
       "enum_term": 58,
-      "data_conflict": 766,
+      "data_conflict": 781,
       "data_gap": 15,
       "coverage_stat": 429
     },
@@ -92,9 +92,9 @@
       "course": 137,
       "uma_goal": 1615,
       "event": 21340,
-      "event_choice": 22792,
-      "event_reward": 26405,
-      "state_delta": 69588
+      "event_choice": 24179,
+      "event_reward": 27968,
+      "state_delta": 74977
     },
     "names": {
       "uma": {
@@ -177,24 +177,24 @@
     },
     "events": {
       "events": 21340,
-      "event_choices": 22792,
-      "event_rewards": 26405,
-      "state_deltas": 69588,
-      "reward_structured": 24010,
-      "reward_partial": 2275,
-      "reward_unparsed": 120,
-      "structured_ratio": 0.9093,
-      "unparsed_ratio": 0.0045,
+      "event_choices": 24179,
+      "event_rewards": 27968,
+      "state_deltas": 74977,
+      "reward_structured": 25470,
+      "reward_partial": 2377,
+      "reward_unparsed": 121,
+      "structured_ratio": 0.9107,
+      "unparsed_ratio": 0.0043,
       "choices_without_reward": 32,
       "by_parse_status": {
-        "partial": 2275,
-        "structured": 24010,
-        "unparsed": 120
+        "partial": 2377,
+        "structured": 25470,
+        "unparsed": 121
       },
       "by_kind": {
-        "conditional": 4185,
-        "deterministic": 15535,
-        "random": 6685
+        "conditional": 4526,
+        "deterministic": 16749,
+        "random": 6693
       },
       "by_category": {
         "character": 17012,
@@ -214,22 +214,22 @@
         "scenario_before_predict": 1
       },
       "distinct_delta_fields": {
-        "skill_pt": 9946,
-        "hp": 8075,
-        "random_status": 5488,
-        "speed": 5314,
-        "power": 5311,
-        "relation": 5249,
-        "guts": 5012,
-        "motivation": 4834,
-        "stamina": 4707,
-        "wisdom": 4617,
-        "skill_hint": 4446,
-        "status_effect": 3901,
-        "unknown": 1564,
+        "skill_pt": 10308,
+        "hp": 8594,
+        "relation": 6707,
+        "speed": 5813,
+        "power": 5719,
+        "random_status": 5499,
+        "guts": 5370,
+        "skill_hint": 5152,
+        "stamina": 5059,
+        "motivation": 5032,
+        "wisdom": 4921,
+        "status_effect": 3952,
+        "unknown": 1695,
         "skill": 446,
+        "max_hp": 258,
         "fan_count": 239,
-        "max_hp": 226,
         "scenario_resource": 85,
         "outing_step": 81,
         "refresh_turn": 16,
@@ -239,7 +239,7 @@
         "factor": 3
       },
       "probabilistic_rewards": 391,
-      "conditional_rewards": 6162
+      "conditional_rewards": 6503
     },
     "scenarios": {
       "larc": {
@@ -289,15 +289,15 @@
       "_support_card_total": 568
     },
     "conflicts": {
-      "total": 766,
+      "total": 781,
       "by_severity": {
-        "info": 712,
+        "info": 727,
         "warn": 54
       },
       "by_entity_type": {
         "support_card": 304,
         "skill": 213,
-        "event": 175,
+        "event": 190,
         "support_card_level": 48,
         "uma": 23,
         "enum:support_card_type": 2,
@@ -312,12 +312,12 @@
     },
     "provenance": {
       "sources": 7,
-      "raw_files": 175,
-      "raw_bytes": 26639761,
-      "provenance_rows": 46383,
+      "raw_files": 176,
+      "raw_bytes": 27491841,
+      "provenance_rows": 47351,
       "cross_validated_rows": 9215,
       "by_source": {
-        "biligame-wiki": 27436,
+        "biligame-wiki": 28404,
         "uma-android-automation": 4472,
         "umaai-larc": 2417,
         "umaai-master": 2944,

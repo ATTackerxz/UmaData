@@ -393,11 +393,19 @@ def fetch_wiki_pages(src: dict, network: bool, fetched_at: str,
 
 def list_wiki_event_pages(src: dict, cfg: dict, headers: dict,
                           limit: int | None = None) -> list[str]:
-    """列出引用事件查询模板的正文页标题，只保留 ``<归属>/<事件名>`` 形式。
+    """列出引用事件查询模板的全部正文页标题（事件详情页全集）。
 
     ``模块:事件查询`` 被每个事件详情页 transclude，因此它的 embeddedin 列表
-    就是事件页全集。标题里 ``/`` 前一段是归属（角色/支援卡简中名），
-    后一段是事件名（多为日文原文）。
+    就是事件页全集，无需再按标题形态过滤。实测存在两种标题形态：
+
+    * ``<归属>/<事件名>``（主流，``/`` 前是角色/支援卡简中名，后是事件名）；
+    * 纯 ``<事件名>``（无斜杠，多为日文原标题，实测 969 页，例如
+      ``夢のトラブルシューター``）。
+
+    归属与 ``story_id`` 由注册表模块给出，详情页只按模板里的 ``|ID=`` 挂载，
+    与标题形态无关，因此无斜杠页同样是有效数据。早期版本按 ``"/" in title``
+    过滤会静默丢弃这 969 页，导致对应事件（如佐岳鸣支援卡的全部事件）
+    只有标题、没有任何选项与效果。
     """
     titles: list[str] = []
     cont: dict = {}
@@ -417,7 +425,7 @@ def list_wiki_event_pages(src: dict, cfg: dict, headers: dict,
         if not cont or (limit and len(titles) >= limit):
             break
         time.sleep(delay)
-    unique = sorted({t for t in titles if "/" in t})
+    unique = sorted(set(titles))
     return unique[:limit] if limit else unique
 
 

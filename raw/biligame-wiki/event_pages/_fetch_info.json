@@ -1,6 +1,6 @@
 {
- "candidate_titles": 8733,
- "chunk_count": 9,
+ "candidate_titles": 9702,
+ "chunk_count": 10,
  "chunk_size": 1000,
  "chunks": [
   "chunk_000.json",
@@ -11,12 +11,13 @@
   "chunk_005.json",
   "chunk_006.json",
   "chunk_007.json",
-  "chunk_008.json"
+  "chunk_008.json",
+  "chunk_009.json"
  ],
- "fetched_pages": 8733,
- "generated_at": "2026-12-02T10:12:51+0800",
- "max_revid": 147435,
- "max_timestamp": "2026-11-09T09:22:02Z",
+ "fetched_pages": 9702,
+ "generated_at": "2026-12-02T13:27:58+0800",
+ "max_revid": 147436,
+ "max_timestamp": "2026-11-10T09:51:38Z",
  "missing_pages": 0,
  "template": "模块:事件查询"
 }
