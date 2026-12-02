@@ -247,7 +247,7 @@ Schema 与 `UmaDataClient` API **未发生任何变化**；新增数据全部落
   没有对应 `skill` 行；国际服支援卡事件缺 `card_id`；支援卡 1~50 级逐等级效果；
   技能提示折扣与前置树；赛事真实游戏 ID；赛事简中译名不完整。
 - **P2（6 条）**：国服事件效果未能全部结构化（19611 条中 102 条 `unparsed`、
-  364 条 `partial`，原文保留在 `raw_text`；另有 1234 条 delta 记 `field='unknown'`，
+  364 条 `partial`，原文保留在 `raw_text`；另有 1054 条 delta 记 `field='unknown'`，
   如「之前训练对应属性+10」，`DELTA_FIELDS` 无对应字段故不臆造映射）；
   国际服有 54 个技能 ID 未入库；国际服剧本（URA Finale / Unity Cup /
   Trackblazer）未映射到 `scenario_key`（仅 `Grand Live` ↔ `grand_live` 已映射）；

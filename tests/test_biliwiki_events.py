@@ -204,6 +204,7 @@ class AtomParseTest(unittest.TestCase):
         for text, field in (("耐力+15", "stamina"), ("スタミナ+18", "stamina"),
                             ("速度+10", "speed"), ("パワー+10", "power"),
                             ("根性+10", "guts"), ("賢さ+10", "wisdom"),
+                            ("智慧+20", "wisdom"),
                             ("体力-10", "hp"), ("体力最大值+4", "max_hp"),
                             ("技能点+35", "skill_pt"), ("粉丝数+100", "fan_count")):
             deltas = self.only(text)["deltas"]
@@ -249,10 +250,14 @@ class AtomParseTest(unittest.TestCase):
                              (delta["field"], delta["target"], delta["value_num"]), text)
 
     def test_skill_hint_keeps_skill_name_and_level(self):
-        for text, target in (("『別腹タンク』のヒントLv+1", "別腹タンク"),
-                             ("『伏兵○』hint等级+1", "伏兵○")):
+        for text, target, level in (("『別腹タンク』のヒントLv+1", "別腹タンク", 1),
+                                    ("『伏兵○』hint等级+1", "伏兵○", 1),
+                                    ("『栄養補給』技能的hint等级+2", "栄養補給", 2),
+                                    ("『冬賽馬娘◯』技能的hint等级+2", "冬賽馬娘◯", 2),
+                                    ("『直线巧者』技能的等级hint+1", "直线巧者", 1),
+                                    ("『随机应变』技能的hint+1", "随机应变", 1)):
             delta = self.only(text)["deltas"][0]
-            self.assertEqual(("skill_hint", target, 1),
+            self.assertEqual(("skill_hint", target, level),
                              (delta["field"], delta["target"], delta["value_num"]), text)
 
     def test_skill_gain_uses_set_op(self):

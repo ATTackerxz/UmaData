@@ -289,13 +289,13 @@ LArc `turnUpdate()` 与 UAF `applyUaf()` 的祭典结算，其源码中的确定
 | --- | --- | --- |
 | `hp` / `max_hp` | 体力 / 体力上限 | 8594 / 258 |
 | `skill_pt` | 技能点 | 10308 |
-| `skill_hint` | 技能提示，`target` = 技能名或技能描述，`value_num` = 提示等级（等级未标注时 `op='unknown'`） | 5152 |
+| `skill_hint` | 技能提示，`target` = 技能名或技能描述，`value_num` = 提示等级（等级未标注时 `op='unknown'`） | 5331 |
 | `relation` | 支援卡羁绊值变化，`target` = 角色/支援卡名 | 6707 |
 | `random_status` | 随机属性提升，`target` = 随机项数（属性本身不确定；85 条 `target IS NULL`） | 5499 |
 | `motivation` | 心情（干劲） | 5032 |
-| `speed` / `stamina` / `power` / `guts` / `wisdom` | 五维属性 | 5813 / 5059 / 5719 / 5370 / 4921 |
+| `speed` / `stamina` / `power` / `guts` / `wisdom` | 五维属性 | 5813 / 5059 / 5719 / 5370 / 4922 |
 | `status_effect` | 状态效果（获得/消除），**`target`** 记效果名，`op='set'` | 3952 |
-| `unknown` | 上游字段无法映射到具体语义，原因写在 `note`（121 条另有 `value_text`） | 1695 |
+| `unknown` | 上游字段无法映射到具体语义，原因写在 `note`（121 条另有 `value_text`） | 1515 |
 | `fan_count` | 粉丝数 | 239 |
 | `skill` | 习得技能，**`target`** 记技能名，`op='set'` | 446 |
 | `scenario_resource` | **剧本特殊资源**（LArc 技能点、UAF 计量表、海外远征等），`target` 标注资源名 | 85 |
@@ -307,19 +307,20 @@ LArc `turnUpdate()` 与 UAF `applyUaf()` 的祭典结算，其源码中的确定
 | `factor` | 因子相关 | 3 |
 | `race_result` | 预留，当前无数据 | 0 |
 
-`field='unknown'` 的 1695 条**不是解析失败**，而是上游字段本身无法归入上述任一语义，
+`field='unknown'` 的 1515 条**不是解析失败**，而是上游字段本身无法归入上述任一语义，
 `note` 已逐条写明原因。按来源拆：
 
-- **国服详情页 1234 条**（全部 `op='add'`）：其中 **771 条**是「之前训练对应的属性」
+- **国服详情页 1054 条**（全部 `op='add'`）：其中 **739 条**是「之前训练对应的属性」
   「当前训练」「上一次进行练习的属性」这类**指代最近一次训练项**的写法，
-  映射到任何具体五维都属臆造；其余是「技能点Pt」「干劲」「5种属性随机4种」等
+  映射到任何具体五维都属臆造；其余 **315 条**是「技能点Pt」「干劲」「5种属性随机4种」等
   `DELTA_FIELDS` 未收录的上游主体。
 - **国际服 461 条**：`Last trained stat`（360 条，同为「最近一次训练的项」）、
   `Event chain ended`（44 条）→ 事件链结束标记，无数值；
   `Standard race rewards`（25 条）→ 上游未展开比赛奖励数值；
   `Can start dating`（11 条）→ 解锁约会（外出）事件链，属状态解锁而非数值变化；
-  其余 21 条是剧本目标赛事变更（`Takarazuka Kinen` / `Yasuda Kinen` 等，
-  库内无对应 `race` 行，未做 ID 关联）。
+  其余 21 条中 **17 条**是剧本目标赛事变更（`Takarazuka Kinen` / `Yasuda Kinen` 等，
+  库内无对应 `race` 行，未做 ID 关联），4 条是「随机 4 种训练在本回合被禁用」
+  「2 stats」这类流程/随机描述。
 
 消费方应**跳过** `field='unknown'` 的 delta（不要当作 0，也不要当作未知属性加到五维上）。
 

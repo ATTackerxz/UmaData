@@ -1,10 +1,10 @@
 # UmaData 数据总览
 
-- 生成时间：2026-12-02 13:41:04 +0800
+- 生成时间：2026-12-02 21:50:34 +0800
 - 数据库：`UmaData.db`（本文件由 `scripts/report.py` 自动生成）
 - 数据源：7 个；原始文件：176 个；表：43 张
 
-- 最近导入：run_id=1 状态=ok 完成于 2026-12-02T13:33:38+0800
+- 最近导入：run_id=1 状态=ok 完成于 2026-12-02T21:42:17+0800
 
 ## 核心统计（任务要求口径）
 
@@ -104,12 +104,12 @@ State Delta 字段使用频次（前 25）：
 | power | 5719 |
 | random_status | 5499 |
 | guts | 5370 |
-| skill_hint | 5152 |
+| skill_hint | 5331 |
 | stamina | 5059 |
 | motivation | 5032 |
-| wisdom | 4921 |
+| wisdom | 4922 |
 | status_effect | 3952 |
-| unknown | 1695 |
+| unknown | 1515 |
 | skill | 446 |
 | max_hp | 258 |
 | fan_count | 239 |

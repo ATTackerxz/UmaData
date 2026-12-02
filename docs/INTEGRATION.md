@@ -135,12 +135,12 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
 | `skill_pt` | 技能点 | 10308 |
 | `hp` / `max_hp` | 体力 / 体力上限 | 8594 / 258 |
 | `random_status` | 随机若干项属性提升：`value_num` 为单项数值，`target` 为随机项数 | 5499 |
-| `speed` / `power` / `guts` / `stamina` / `wisdom` | 五维属性 | 5813 / 5719 / 5370 / 5059 / 4921 |
+| `speed` / `power` / `guts` / `stamina` / `wisdom` | 五维属性 | 5813 / 5719 / 5370 / 5059 / 4922 |
 | `relation` | 支援卡羁绊变化，`target` 指向支援卡/角色 | 6707 |
 | `motivation` | 心情/干劲（1~5） | 5032 |
-| `skill_hint` | 技能提示，`target` 为技能名，`value_num` 为提示等级 | 5152 |
+| `skill_hint` | 技能提示，`target` 为技能名，`value_num` 为提示等级 | 5331 |
 | `status_effect` | 获得/解除育成状态，`target` 为状态名（`op='set'`） | 3952 |
-| `unknown` | 未识别字段，原文保留在 `note`（**不要当 0**，见 5.2） | 1695 |
+| `unknown` | 未识别字段，原文保留在 `note`（**不要当 0**，见 5.2） | 1515 |
 | `skill` | 获得技能，`target` 为技能名（`op='set'`） | 446 |
 | `fan_count` | 粉丝数 | 239 |
 | `scenario_resource` | 剧本特殊资源，`target` 为资源名 | 85 |
@@ -152,7 +152,7 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
 | `factor` | 继承因子发动 | 3 |
 | `race_result` | 词表保留，**当前库内 0 条** | 0 |
 
-`field='unknown'` 的 1695 条按来源分为：国服详情页 **1234** 条（绝大多数是
+`field='unknown'` 的 1515 条按来源分为：国服详情页 **1054** 条（绝大多数是
 「之前训练对应的属性-」「当前训练属性-10」这类**指代上一次训练属性**的写法，
 无法映射到具体五维，按设计保留原文、不臆造）与国际服 **461** 条。
 
@@ -171,7 +171,7 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
 `factor` 3（`updateFactor()`）。
 
 `op='unknown'` 的行**不能当 0 处理**：要么跳过并在决策里标记「该事件收益未知」，
-要么按 `value_text` 原文补规则。全库共 **4556** 条 delta 带 `value_text`，
+要么按 `value_text` 原文补规则。全库共 **4945** 条 delta 带 `value_text`，
 除上述 1512 条外，其余多是**多档/区间取值的原文**（`-10/-30`、`35/45`、`5~8`），
 数值本身已结构化进 `value_num`，`value_text` 只作留档。
 
@@ -290,10 +290,10 @@ for d in cl.event_deltas("umasim-friend_outing:都留岐涼花:1"):
 - `aptitude_pt` → `L'Arc 适性Pt`。
 - `training_level` → `uaf:全竞技项目` / `all`。
 - `next_turn_specialty_rate` → `全体支援卡`。
-- `skill_hint` / `skill` → 技能名，756 个不同取值：218 个纯 ASCII（国际服英文名）、
-  208 个含假名（日服日文名）、330 个纯汉字（国服详情页的简中或日文汉字写法）。
-  按 `name_entry(entity_type='skill')` 反查，命中英文名 238 个、日文名 231 个、
-  简中名 50 个（按 `lang` 计，可重叠），**完全对不上的 250 个**多是上游的描述性写法
+- `skill_hint` / `skill` → 技能名，1103 个不同取值：219 个纯 ASCII（国际服英文名）、
+  300 个含假名（日服日文名）、584 个纯汉字（国服详情页的简中或日文汉字写法）。
+  按 `name_entry(entity_type='skill')` 反查，命中英文名 238 个、日文名 380 个、
+  简中名 76 个（按 `lang` 计，可重叠），**完全对不上的 428 个**多是上游的描述性写法
   （`与本次比赛相关的技能` 1512 条 delta、`赛场/场地状况相关技能` 577 条、
   `赛马娘固有技能` 353 条、`负面技能` 116 条）或库内未收录的技能名。
   简中技能名已覆盖 1229/2194，可用 `name('skill', skill_id)` 反查（见 8.3）。
@@ -570,7 +570,7 @@ python scripts\fetch_sources.py --refresh-event-pages --event-pages-limit 50   #
 - 不要把「国服 Wiki 事件查不到选项」当成「该事件无奖励」——17376 行里 **7533 行还没有
   详情页**（`data_gap` P1），那只是没抓到，不是没效果。
 - 不要把 `op='unknown'` 的 delta 当 0（1607 条，其中 1512 条是「技能提示等级未标注」，
-  原文在 `value_text`）；`field='unknown'` 的 1695 条（国服 1234 + 国际服 461）
+  原文在 `value_text`）；`field='unknown'` 的 1515 条（国服 1054 + 国际服 461）
   同样应直接跳过，多为「之前训练对应的属性」这类离线无法求值的指代写法。
 - 不要拿 `status_effect` 表去 join `state_delta.field='status_effect'` 的 `target`
   （两者不是同一命名空间，实测 0 命中）。

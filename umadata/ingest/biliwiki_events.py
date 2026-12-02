@@ -112,7 +112,7 @@ STAT_SUBJECTS = {
     "耐力": "stamina", "スタミナ": "stamina",
     "力量": "power", "パワー": "power",
     "毅力": "guts", "根性": "guts",
-    "智力": "wisdom", "賢さ": "wisdom", "贤さ": "wisdom",
+    "智力": "wisdom", "智慧": "wisdom", "賢さ": "wisdom", "贤さ": "wisdom",
     "体力": "hp",
     "体力最大值": "max_hp", "体力最大値": "max_hp", "体力の最大値": "max_hp",
     "技能点": "skill_pt", "技能点数": "skill_pt", "技能Pt": "skill_pt",
@@ -174,7 +174,7 @@ RELATION_NPC_RE = re.compile(
 SKILL_HINT_RE = re.compile(
     r"^(?:随机|概率|ランダムで)?\s*"
     r"[『「](?P<target>.+?)[』」]\s*(?:的|の)?\s*"
-    r"(?:技能|スキル)?\s*(?:等级|レベル)?\s*"
+    r"(?:技能|スキル)?\s*(?:的|の)?\s*(?:等级|レベル)?\s*"
     r"(?:hint|ヒント|HINT)\s*(?:等级|Lv|LV|レベル)?\s*" + VALUES + r"$"
 )
 #: 固有技能等级：``赛马娘固有等级+1`` / ``赛马娘固有技能等级+1`` / ``ウマ娘固有スキルLv+1``
